@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Feliz Cumpleaños</title>
+
+  <!-- Tipografías elegantes (Serif cursiva + Sans limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Librería ligera de confeti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-cream: #F4EFE6;
+      --bg-paper: #FAF7F2;
+      --text-primary: #5E3A2C;
+      --text-muted: #9C8275;
+      --accent-heart: #8E4730;
+      --envelope-base: #DFC699;
+      --envelope-flap: #D5B885;
+      --envelope-pocket: #E6CFA5;
+      --wax-seal: #8A1C22;
+      --wax-seal-dark: #631116;
+      --letter-bg: #E7D1A7;
+      --letter-line: rgba(142, 71, 48, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(rgba(142, 71, 48, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+      color: var(--text-primary);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Contenedor estilo móvil centrado en escritorio */
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      position: relative;
+      padding: 28px 22px 60px;
+    }
+
+    /* Botón flotante de música */
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(142, 71, 48, 0.25);
+      background: rgba(250, 247, 242, 0.85);
+      backdrop-filter: blur(6px);
+      color: var(--accent-heart);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(94, 58, 44, 0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .music-btn.visible {
+      display: flex;
+    }
+
+    .music-btn.playing svg {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================
+       PANTALLA 1: PRELOADER DEL CORAZÓN
+       ========================================= */
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(rgba(142, 71, 48, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-screen.fade-out {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .intro-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 2.35rem;
+      color: var(--accent-heart);
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .intro-hint {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .heart-wrapper {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .heart-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      outline: none;
+      user-select: none;
+      animation: heartbeat 1.6s infinite ease-in-out;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .heart-btn:active {
+      transform: scale(0.86);
+    }
+
+    .heart-btn svg {
+      width: 46px;
+      height: 46px;
+      fill: var(--accent-heart);
+      filter: drop-shadow(0 6px 12px rgba(142, 71, 48, 0.22));
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.12); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.08); }
+    }
+
+    /* Mini corazones al hacer clic */
+    .floating-mini-heart {
+      position: absolute;
+      pointer-events: none;
+      color: var(--accent-heart);
+      font-size: 14px;
+      animation: floatUpHeart 0.9s ease-out forwards;
+    }
+
+    @keyframes floatUpHeart {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(var(--tx), -55px) scale(1.2); }
+    }
+
+    .progress-track {
+      width: 190px;
+      height: 7px;
+      background: rgba(223, 198, 153, 0.45);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #C69C6D, var(--accent-heart));
+      border-radius: 999px;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* =========================================
+       PANTALLA 2: TARJETA PRINCIPAL
+       ========================================= */
+    .main-card {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      display: none;
+    }
+
+    .main-card.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Encabezado */
+    .card-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.75rem;
+      line-height: 1.22;
+      color: var(--accent-heart);
+      margin-bottom: 6px;
+    }
+
+    .card-date {
+      font-size: 0.78rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       MARCO POLAROID & CARRUSEL
+       ========================================= */
+    .polaroid-frame {
+      background: #FFFFFF;
+      padding: 14px 14px 18px;
+      border-radius: 4px;
+      box-shadow: 0 12px 30px rgba(94, 58, 44, 0.1), 0 2px 6px rgba(94, 58, 44, 0.05);
+      margin: 0 auto;
+      max-width: 320px;
+      position: relative;
+      user-select: none;
+    }
+
+    .polaroid-viewport {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #EFEAE1;
+      position: relative;
+      border-radius: 2px;
+      touch-action: pan-y;
+    }
+
+    .polaroid-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.42s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .polaroid-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .polaroid-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Controles sutiles laterales en Polaroid */
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.75);
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: var(--accent-heart);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 2;
+    }
+
+    .carousel-nav:hover { opacity: 1; transform: translateY(-50%) scale(1.08); }
+    .carousel-nav.prev { left: 8px; }
+    .carousel-nav.next { right: 8px; }
+
+    /* Indicadores (puntos) */
+    .polaroid-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #D8CFC4;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      background: var(--accent-heart);
+      width: 16px;
+      border-radius: 999px;
+    }
+
+    /* Adornos festivos inferiores del Polaroid (fuegos artificiales + banderines) */
+    .polaroid-doodles {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      opacity: 0.75;
+    }
+
+    /* Separador ondulado */
+    .wave-divider {
+      display: flex;
+      justify-content: center;
+      margin: 24px 0;
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    /* =========================================
+       SOBRE INTERACTIVO & CARTA DESPLEGABLE
+       ========================================= */
+    .envelope-section {
+      max-width: 330px;
+      margin: 0 auto;
+      perspective: 1000px;
+    }
+
+    .envelope-hint {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Estado CERRADO del sobre */
+    .envelope-closed {
+      width: 100%;
+      height: 195px;
+      background: var(--envelope-base);
+      border-radius: 6px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(94, 58, 44, 0.14);
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .envelope-closed:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(94, 58, 44, 0.18);
+    }
+
+    /* Pliegues laterales e inferiores del sobre */
+    .envelope-closed::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(150deg, rgba(255,255,255,0.18) 0%, transparent 45%),
+        linear-gradient(210deg, rgba(255,255,255,0.18) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    /* Solapa superior triangular */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 115px;
+      background: var(--envelope-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    /* Solapa inferior */
+    .envelope-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      background: var(--envelope-pocket);
+      clip-path: polygon(0 100%, 50% 15%, 100% 100%);
+      z-index: 2;
+    }
+
+    /* Sello de lacre rojo */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #A9272E, var(--wax-seal) 65%, var(--wax-seal-dark));
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.25);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .wax-seal::after {
+      content: "";
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 220, 220, 0.35);
+    }
+
+    .wax-seal span {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.72rem;
+      color: rgba(255, 235, 235, 0.85);
+      letter-spacing: 0.5px;
+    }
+
+    /* Animación al abrir */
+    .envelope-closed.opening .wax-seal {
+      transform: translate(-50%, -50%) scale(1.3);
+      opacity: 0;
+    }
+
+    .envelope-closed.opening .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Hoja de la carta desplegada */
+    .letter-sheet {
+      display: none;
+      background-color: var(--letter-bg);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        var(--letter-line) 28px
+      );
+      border-radius: 6px;
+      padding: 24px 22px 28px;
+      box-shadow: 0 14px 34px rgba(94, 58, 44, 0.14);
+      position: relative;
+      animation: unfoldLetter 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .letter-sheet.open {
+      display: block;
+    }
+
+    @keyframes unfoldLetter {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px) scaleY(0.85);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+      }
+    }
+
+    /* Iconos decorativos arriba de la carta */
+    .letter-top-icons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 1.15rem;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.16rem;
+      line-height: 28px; /* Alineado con las líneas del papel */
+      color: #4A2E22;
+      white-space: pre-line;
+      margin-bottom: 22px;
+    }
+
+    .letter-highlight {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.35;
+      text-align: center;
+      color: var(--accent-heart);
+      padding-top: 6px;
+    }
+
+    .close-letter-btn {
+      display: block;
+      margin: 18px auto 0;
+      background: none;
+      border: 1px solid rgba(94, 58, 44, 0.25);
+      color: var(--text-primary);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .close-letter-btn:hover {
+      opacity: 1;
+    }
+
+    /* =========================================
+       SECCIÓN DE BRINDIS Y FOTO FINAL
+       ========================================= */
+    .toast-section {
+      text-align: center;
+      margin-top: 34px;
+    }
+
+    .cheers-animation {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      height: 54px;
+      margin-bottom: 18px;
+    }
+
+    .glass-left, .glass-right {
+      font-size: 2rem;
+      display: inline-block;
+      transform-origin: bottom center;
+    }
+
+    .glass-left {
+      animation: clinkLeft 2.4s infinite ease-in-out;
+    }
+
+    .glass-right {
+      animation: clinkRight 2.4s infinite ease-in-out;
+      margin-left: -4px;
+    }
+
+    .sparkle {
+      position: absolute;
+      top: 0;
+      font-size: 0.85rem;
+      color: #C8963E;
+      opacity: 0;
+      animation: sparklePop 2.4s infinite ease-in-out;
+    }
+
+    @keyframes clinkLeft {
+      0%, 100% { transform: rotate(-6deg); }
+      40% { transform: rotate(14deg) translateX(3px); }
+      55% { transform: rotate(-4deg); }
+    }
+
+    @keyframes clinkRight {
+      0%, 100% { transform: rotate(6deg) scaleX(-1); }
+      40% { transform: rotate(-14deg) translateX(-3px) scaleX(-1); }
+      55% { transform: rotate(4deg) scaleX(-1); }
+    }
+
+    @keyframes sparklePop {
+      0%, 35%, 75%, 100% { opacity: 0; transform: scale(0.5) translateY(4px); }
+      45% { opacity: 1; transform: scale(1.2) translateY(-4px); }
+    }
+
+    /* Tarjeta foto final */
+    .final-photo-card {
+      background: #FFFFFF;
+      padding: 12px 12px 20px;
+      border-radius: 4px;
+      box-shadow: 0 10px 26px rgba(94, 58, 44, 0.09);
+      max-width: 290px;
+      margin: 0 auto;
+    }
+
+    .final-photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .final-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--accent-heart);
+      line-height: 1.35;
+      padding: 0 8px;
+    }
+
+    .footer-brand {
+      text-align: center;
+      margin-top: 34px;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0.65;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botón de audio opcional -->
+  <button id="musicBtn" class="music-btn" aria-label="Música de fondo" title="Pausar / Reproducir música">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+  <audio id="bgMusic" loop preload="none"></audio>
+
+  <!-- PANTALLA 1: CORAZÓN INTERACTIVO -->
+  <section id="introScreen" class="intro-screen">
+    <h1 id="introName" class="intro-name">Cris</h1>
+    <p id="introHint" class="intro-hint">Toca el corazón</p>
+
+    <div class="heart-wrapper" id="heartWrapper">
+      <button id="heartBtn" class="heart-btn" aria-label="Tocar corazón">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+    <span id="progressLabel" class="progress-label">0%</span>
+  </section>
+
+  <!-- PANTALLA 2: CONTENIDO DE LA TARJETA -->
+  <main id="mainCard" class="app-shell main-card">
+    <header class="card-header">
+      <h2 id="mainTitle" class="card-title">Hoy es el cumpleaños<br>de mi persona favorita</h2>
+      <p id="mainDate" class="card-date">18 de junio</p>
+    </header>
+
+    <!-- Marco Polaroid con Carrusel -->
+    <div class="polaroid-frame">
+      <div class="polaroid-viewport" id="polaroidViewport">
+        <div class="polaroid-track" id="polaroidTrack"></div>
+        <button class="carousel-nav prev" id="prevSlide" aria-label="Anterior">&#10094;</button>
+        <button class="carousel-nav next" id="nextSlide" aria-label="Siguiente">&#10095;</button>
+      </div>
+
+      <div class="polaroid-dots" id="polaroidDots"></div>
+
+      <!-- Adornos inferiores minimalistas (Fuegos artificiales y banderines) -->
+      <div class="polaroid-doodles" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#9C8275" stroke-width="1.3" stroke-linecap="round">
+          <line x1="16" y1="3" x2="16" y2="10"/><line x1="16" y1="22" x2="16" y2="29"/>
+          <line x1="3" y1="16" x2="10" y2="16"/><line x1="22" y1="16" x2="29" y2="16"/>
+          <line x1="6.8" y1="6.8" x2="11.5" y2="11.5"/><line x1="20.5" y1="20.5" x2="25.2" y2="25.2"/>
+          <line x1="25.2" y1="6.8" x2="20.5" y2="11.5"/><line x1="11.5" y1="20.5" x2="6.8" y2="25.2"/>
+        </svg>
+
+        <svg width="64" height="22" viewBox="0 0 64 22" fill="none">
+          <path d="M2 4 Q32 14 62 4" stroke="#9C8275" stroke-width="1.2" fill="none"/>
+          <polygon points="8,6 14,7 10,14" fill="#D97B66"/>
+          <polygon points="19,8 25,9 21,16" fill="#E3B86B"/>
+          <polygon points="30,9 36,9 33,17" fill="#8E4730"/>
+          <polygon points="41,8 47,7 45,15" fill="#D97B66"/>
+          <polygon points="51,6 57,5 55,13" fill="#E3B86B"/>
+        </svg>
+
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#9C8275" stroke-width="1.3" stroke-linecap="round">
+          <line x1="16" y1="3" x2="16" y2="10"/><line x1="16" y1="22" x2="16" y2="29"/>
+          <line x1="3" y1="16" x2="10" y2="16"/><line x1="22" y1="16" x2="29" y2="16"/>
+          <line x1="6.8" y1="6.8" x2="11.5" y2="11.5"/><line x1="20.5" y1="20.5" x2="25.2" y2="25.2"/>
+          <line x1="25.2" y1="6.8" x2="20.5" y2="11.5"/><line x1="11.5" y1="20.5" x2="6.8" y2="25.2"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Separador ondulado -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg width="34" height="12" viewBox="0 0 34 12" fill="none">
+        <path d="M2 6 C7 1, 12 1, 17 6 C22 11, 27 11, 32 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Sobre y Carta -->
+    <section class="envelope-section">
+      <p id="envelopeHint" class="envelope-hint">Toca el sobre para abrir tu carta</p>
+
+      <div id="envelopeClosed" class="envelope-closed" role="button" tabindex="0" aria-label="Abrir sobre">
+        <div class="envelope-flap"></div>
+        <div class="envelope-bottom"></div>
+        <div class="wax-seal">
+          <span id="sealText">Para ti</span>
+        </div>
+      </div>
+
+      <article id="letterSheet" class="letter-sheet">
+        <div class="letter-top-icons" aria-hidden="true">
+          <span>🎈</span><span>🎂</span><span>🎈</span>
+        </div>
+        <div id="letterBody" class="letter-body"></div>
+        <p id="letterHighlight" class="letter-highlight"></p>
+        <button id="closeLetterBtn" class="close-letter-btn">Cerrar sobre</button>
+      </article>
+    </section>
+
+    <!-- Brindis + Foto Final -->
+    <section class="toast-section">
+      <div class="cheers-animation" aria-hidden="true">
+        <span class="sparkle">✨</span>
+        <span class="glass-left">🥂</span>
+        <span class="glass-right">🥂</span>
+      </div>
+
+      <div class="final-photo-card">
+        <img id="finalPhoto" src="" alt="Recuerdo especial" />
+        <p id="finalCaption" class="final-caption"></p>
+      </div>
+    </section>
+
+    <footer class="footer-brand">Hecho con amor</footer>
+  </main>
+
+  <script>
+    /* =====================================================================
+       CONFIGURACIÓN CENTRAL (Edita aquí los datos de cada cliente)
+       ===================================================================== */
+    const CONFIG = {
+      recipientName: "Cris",
+      introInstruction: "Toca el corazón",
+      clicksToUnlock: 5, // Número de toques en el corazón para llegar al 100%
+
+      mainTitle: "Hoy es el cumpleaños<br>de mi persona favorita",
+      eventDate: "18 de junio",
+
+      // Fotos del carrusel Polaroid (puedes poner URLs o rutas locales como "fotos/1.jpg")
+      carouselPhotos: [
+        "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80"
+      ],
+
+      sealLabel: "Ábreme",
+
+      // Texto de la carta dentro del sobre
+      letterText: `Hay personas que llegan
+y lo cambian todo.
+Pienso que ni el destino
+escribiendo la mejor de las historias
+habría creado a alguien tan
+especial como tú.
+
+Hoy celebro tu risa, tu luz
+y tu forma de hacerme
+sentir en casa.
+Que la vida te siga mostrando
+que no hay nada más
+especial que
+TÚ.`,
+
+      // Frase destacada al final de la carta
+      letterHighlight: "Cada año tuyo es un capítulo nuevo,\ny pienso estar en todos.",
+
+      // Fotografía final debajo de las copas brindando
+      finalPhotoUrl: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80",
+      finalMessage: "¡Feliz vuelta al sol! Que se cumplan todos tus deseos hoy y siempre.",
+
+      // Opcional: enlace directo a un archivo .mp3 (déjalo vacío "" si no usarás música)
+      musicUrl: ""
+    };
+
+    /* =====================================================================
+       INICIALIZACIÓN Y LÓGICA DE INTERACCIÓN
+       ===================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      // Poblar textos desde CONFIG
+      document.title = `Feliz Cumpleaños, ${CONFIG.recipientName}`;
+      document.getElementById("introName").textContent = CONFIG.recipientName;
+      document.getElementById("introHint").textContent = CONFIG.introInstruction;
+      document.getElementById("mainTitle").innerHTML = CONFIG.mainTitle;
+      document.getElementById("mainDate").textContent = CONFIG.eventDate;
+      document.getElementById("sealText").textContent = CONFIG.sealLabel;
+      document.getElementById("letterBody").textContent = CONFIG.letterText;
+      document.getElementById("letterHighlight").innerText = CONFIG.letterHighlight;
+      document.getElementById("finalPhoto").src = CONFIG.finalPhotoUrl;
+      document.getElementById("finalCaption").textContent = CONFIG.finalMessage;
+
+      // Configurar música si existe URL
+      const bgMusic = document.getElementById("bgMusic");
+      const musicBtn = document.getElementById("musicBtn");
+      if (CONFIG.musicUrl) {
+        bgMusic.src = CONFIG.musicUrl;
+        musicBtn.addEventListener("click", () => {
+          if (bgMusic.paused) {
+            bgMusic.play();
+            musicBtn.classList.add("playing");
+          } else {
+            bgMusic.pause();
+            musicBtn.classList.remove("playing");
+          }
+        });
+      }
+
+      /* -------------------------------------------------
+         1. LÓGICA DEL CORAZÓN Y BARRA DE PROGRESO
+         ------------------------------------------------- */
+      const heartBtn = document.getElementById("heartBtn");
+      const heartWrapper = document.getElementById("heartWrapper");
+      const progressFill = document.getElementById("progressFill");
+      const progressLabel = document.getElementById("progressLabel");
+      const introScreen = document.getElementById("introScreen");
+      const mainCard = document.getElementById("mainCard");
+
+      let clicks = 0;
+      let unlocked = false;
+
+      function spawnMiniHeart() {
+        const mini = document.createElement("span");
+        mini.className = "floating-mini-heart";
+        mini.textContent = "❤";
+        const randomX = (Math.random() - 0.5) * 70;
+        mini.style.setProperty("--tx", `${randomX}px`);
+        mini.style.left = "50%";
+        mini.style.top = "35%";
+        heartWrapper.appendChild(mini);
+        setTimeout(() => mini.remove(), 900);
+      }
+
+      heartBtn.addEventListener("click", () => {
+        if (unlocked) return;
+
+        clicks++;
+        spawnMiniHeart();
+
+        const percent = Math.min(Math.round((clicks / CONFIG.clicksToUnlock) * 100), 100);
+        progressFill.style.width = `${percent}%`;
+        progressLabel.textContent = `${percent}%`;
+
+        // Escala progresiva del corazón
+        const scale = 1 + (clicks / CONFIG.clicksToUnlock) * 0.25;
+        heartBtn.style.transform = `scale(${scale})`;
+        setTimeout(() => {
+          if (!unlocked) heartBtn.style.transform = "scale(1)";
+        }, 160);
+
+        if (percent >= 100) {
+          unlocked = true;
+
+          // Iniciar música tras interacción del usuario
+          if (CONFIG.musicUrl) {
+            musicBtn.classList.add("visible");
+            bgMusic.play().then(() => {
+              musicBtn.classList.add("playing");
+            }).catch(() => {});
+          }
+
+          // Confeti sutil en tonos cálidos
+          if (typeof confetti === "function") {
+            confetti({
+              particleCount: 55,
+              spread: 65,
+              origin: { y: 0.6 },
+              colors: ["#8E4730", "#DFC699", "#D97B66", "#8A1C22"]
+            });
+          }
+
+          setTimeout(() => {
+            introScreen.classList.add("fade-out");
+            mainCard.classList.add("visible");
+            setTimeout(() => {
+              introScreen.style.display = "none";
+            }, 800);
+          }, 380);
+        }
+      });
+
+      /* -------------------------------------------------
+         2. CARRUSEL POLAROID (Táctil + Botones)
+         ------------------------------------------------- */
+      const track = document.getElementById("polaroidTrack");
+      const dotsContainer = document.getElementById("polaroidDots");
+      const viewport = document.getElementById("polaroidViewport");
+      let currentSlide = 0;
+      const totalSlides = CONFIG.carouselPhotos.length;
+
+      CONFIG.carouselPhotos.forEach((src, index) => {
+        const slide = document.createElement("div");
+        slide.className = "polaroid-slide";
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Recuerdo ${index + 1}`;
+        slide.appendChild(img);
+        track.appendChild(slide);
+
+        const dot = document.createElement("button");
+        dot.className = `dot ${index === 0 ? "active" : ""}`;
+        dot.ariaLabel = `Ver foto ${index + 1}`;
+        dot.addEventListener("click", () => goToSlide(index));
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = dotsContainer.querySelectorAll(".dot");
+
+      function goToSlide(index) {
+        currentSlide = (index + totalSlides) % totalSlides;
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+      }
+
+      document.getElementById("prevSlide").addEventListener("click", () => goToSlide(currentSlide - 1));
+      document.getElementById("nextSlide").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+      // Soporte deslizamiento táctil (Swipe)
+      let startX = 0;
+      viewport.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+
+      viewport.addEventListener("touchend", (e) => {
+        const endX = e.changedTouches[0].clientX;
+        const diff = startX - endX;
+        if (Math.abs(diff) > 40) {
+          goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+        }
+      });
+
+      /* -------------------------------------------------
+         3. SOBRE INTERACTIVO (Abrir y Cerrar)
+         ------------------------------------------------- */
+      const envelopeClosed = document.getElementById("envelopeClosed");
+      const envelopeHint = document.getElementById("envelopeHint");
+      const letterSheet = document.getElementById("letterSheet");
+      const closeLetterBtn = document.getElementById("closeLetterBtn");
+
+      function openEnvelope() {
+        if (envelopeClosed.classList.contains("opening")) return;
+        envelopeClosed.classList.add("opening");
+        envelopeHint.style.opacity = "0";
+
+        setTimeout(() => {
+          envelopeClosed.style.display = "none";
+          envelopeHint.style.display = "none";
+          letterSheet.classList.add("open");
+        }, 550);
+      }
+
+      envelopeClosed.addEventListener("click", openEnvelope);
+      envelopeClosed.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") openEnvelope();
+      });
+
+      closeLetterBtn.addEventListener("click", () => {
+        letterSheet.classList.remove("open");
+        envelopeClosed.classList.remove("opening");
+        envelopeClosed.style.display = "block";
+        envelopeHint.style.display = "block";
+        setTimeout(() => { envelopeHint.style.opacity = "1"; }, 50);
+      });
+    });
+  </script>
+</body>
+</html>

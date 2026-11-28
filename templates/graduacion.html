@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>¡Feliz Graduación!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --navy-deep: #132238;
+      --navy-card: #1C314E;
+      --gold-grad: #D4AF37;
+      --gold-light: #F3E5AB;
+      --bg-ivory: #F8F6F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--navy-deep);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+    .app-shell { width: 100%; max-width: 440px; min-height: 100dvh; padding: 28px 22px 60px; }
+
+    /* Pantalla 1: Birrete */
+    .intro-screen {
+      position: fixed; inset: 0; background: var(--navy-deep); color: #FFFFFF; z-index: 40;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+      transition: opacity 0.8s ease;
+    }
+    .intro-screen.fade-out { opacity: 0; pointer-events: none; }
+    .grad-class { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-grad); margin-bottom: 8px; }
+    .grad-name { font-family: 'Cinzel', serif; font-size: 1.9rem; text-align: center; margin-bottom: 28px; }
+
+    .cap-btn {
+      background: none; border: none; cursor: pointer; font-size: 5rem;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cap-btn.toss { transform: translateY(-160px) rotate(360deg) scale(1.2); opacity: 0; }
+    .tap-hint { margin-top: 20px; font-family: 'Lora', serif; font-style: italic; color: var(--gold-light); }
+
+    /* Pantalla 2 */
+    .main-card { display: none; opacity: 0; transition: opacity 0.9s ease; }
+    .main-card.visible { display: block; opacity: 1; }
+    .card-header { text-align: center; margin-bottom: 22px; }
+    .badge-promo {
+      display: inline-block; background: var(--navy-deep); color: var(--gold-grad); font-size: 0.68rem;
+      letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .card-title { font-family: 'Cinzel', serif; font-size: 1.65rem; color: var(--navy-deep); line-height: 1.25; }
+    .degree-title { font-family: 'Lora', serif; font-style: italic; font-size: 1.05rem; color: #526175; margin-top: 4px; }
+
+    /* Polaroid */
+    .polaroid-frame {
+      background: #FFFFFF; padding: 14px 14px 18px; border-radius: 6px; border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 12px 28px rgba(19, 34, 56, 0.1); max-width: 320px; margin: 0 auto 24px;
+    }
+    .polaroid-viewport { width: 100%; aspect-ratio: 1/1; overflow: hidden; position: relative; border-radius: 4px; }
+    .polaroid-track { display: flex; width: 100%; height: 100%; transition: transform 0.4s ease; }
+    .polaroid-slide { min-width: 100%; height: 100%; }
+    .polaroid-slide img { width: 100%; height: 100%; object-fit: cover; }
+    .carousel-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.85);
+      border: none; width: 28px; height: 28px; border-radius: 50%; color: var(--navy-deep); cursor: pointer;
+    }
+    .carousel-nav.prev { left: 8px; }
+    .carousel-nav.next { right: 8px; }
+    .polaroid-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #CBD5E1; border: none; cursor: pointer; }
+    .dot.active { background: var(--gold-grad); width: 16px; border-radius: 999px; }
+
+    /* Sobre Azul Marino con Sello Dorado */
+    .envelope-section { max-width: 330px; margin: 0 auto 24px; }
+    .envelope-closed {
+      width: 100%; height: 185px; background: var(--navy-deep); border-radius: 6px; position: relative; cursor: pointer;
+      box-shadow: 0 12px 26px rgba(19, 34, 56, 0.2); overflow: hidden;
+    }
+    .envelope-flap {
+      position: absolute; top: 0; left: 0; width: 100%; height: 110px; background: var(--navy-card);
+      clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 0.6s ease; z-index: 2;
+    }
+    .wax-seal {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; border-radius: 50%;
+      background: var(--gold-grad); color: var(--navy-deep); display: flex; align-items: center; justify-content: center; z-index: 3; font-size: 1.25rem;
+    }
+    .envelope-closed.opening .envelope-flap { transform: rotateX(180deg); }
+    .letter-sheet {
+      display: none; background: #FFFFFF; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 6px;
+      padding: 24px 20px; box-shadow: 0 12px 28px rgba(19, 34, 56, 0.08);
+    }
+    .letter-sheet.open { display: block; }
+    .letter-body { font-family: 'Lora', serif; font-style: italic; font-size: 1.05rem; line-height: 1.65; white-space: pre-line; margin-bottom: 16px; }
+    .letter-highlight { font-family: 'Cinzel', serif; font-size: 0.95rem; text-align: center; color: var(--gold-grad); font-weight: 700; }
+
+    .party-box {
+      background: #FFFFFF; border-left: 4px solid var(--gold-grad); padding: 16px; border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(19, 34, 56, 0.06); max-width: 330px; margin: 0 auto;
+    }
+    .party-box h4 { font-family: 'Cinzel', serif; font-size: 1rem; margin-bottom: 6px; }
+    .party-box p { font-size: 0.82rem; color: #526175; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <section id="introScreen" class="intro-screen">
+    <p id="promoLabel" class="grad-class">Promoción 2026</p>
+    <h1 id="gradName" class="grad-name">Lic. Valeria Gómez</h1>
+    <button id="capBtn" class="cap-btn" aria-label="Lanzar birrete">🎓</button>
+    <p class="tap-hint">Toca el birrete para celebrar</p>
+  </section>
+
+  <main id="mainCard" class="app-shell main-card">
+    <header class="card-header">
+      <span id="badgePromo" class="badge-promo">Clase 2026</span>
+      <h2 id="mainTitle" class="card-title">¡Lo Lograste!</h2>
+      <p id="degreeTitle" class="degree-title">Ingeniería en Informática</p>
+    </header>
+
+    <div class="polaroid-frame">
+      <div class="polaroid-viewport">
+        <div class="polaroid-track" id="polaroidTrack"></div>
+        <button class="carousel-nav prev" id="prevSlide">&#10094;</button>
+        <button class="carousel-nav next" id="nextSlide">&#10095;</button>
+      </div>
+      <div class="polaroid-dots" id="polaroidDots"></div>
+    </div>
+
+    <section class="envelope-section">
+      <div id="envelopeClosed" class="envelope-closed" role="button" tabindex="0">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">🎓</div>
+      </div>
+      <article id="letterSheet" class="letter-sheet">
+        <div id="letterBody" class="letter-body"></div>
+        <p id="letterHighlight" class="letter-highlight"></p>
+      </article>
+    </section>
+
+    <div class="party-box">
+      <h4>Brindis de Graduación</h4>
+      <p id="partyDetails">Sábado 28 de Noviembre • 8:00 PM<br>Salón Mirador, Hotel Ejecutivo</p>
+    </div>
+  </main>
+
+  <script>
+    const CONFIG = {
+      promoText: "Promoción 2026",
+      graduateName: "Ing. Alejandro Rivas",
+      mainTitle: "¡Lo Lograste!",
+      degreeName: "Ingeniería en Informática",
+      carouselPhotos: [
+        "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80"
+      ],
+      letterText: `Cada noche de desvelo, cada examen y cada esfuerzo hoy se convierten en este título que llevas con tanto orgullo.\n\nEstamos inmensamente orgullosos de tu constancia y disciplina. Este es solo el comienzo de grandes éxitos.`,
+      letterHighlight: "¡El futuro es tuyo, felicidades!",
+      partyDetailsHTML: "Sábado 28 de Noviembre • 8:00 PM<br>Salón Mirador, Hotel Ejecutivo"
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.title = `Graduación - ${CONFIG.graduateName}`;
+      document.getElementById("promoLabel").textContent = CONFIG.promoText;
+      document.getElementById("badgePromo").textContent = CONFIG.promoText;
+      document.getElementById("gradName").textContent = CONFIG.graduateName;
+      document.getElementById("mainTitle").textContent = CONFIG.mainTitle;
+      document.getElementById("degreeTitle").textContent = CONFIG.degreeName;
+      document.getElementById("letterBody").textContent = CONFIG.letterText;
+      document.getElementById("letterHighlight").textContent = CONFIG.letterHighlight;
+      document.getElementById("partyDetails").innerHTML = CONFIG.partyDetailsHTML;
+
+      const capBtn = document.getElementById("capBtn");
+      capBtn.addEventListener("click", () => {
+        capBtn.classList.add("toss");
+        if (typeof confetti === "function") confetti({ particleCount: 80, spread: 80, origin: { y: 0.6 }, colors: ["#D4AF37", "#132238", "#FFFFFF"] });
+        setTimeout(() => {
+          document.getElementById("introScreen").classList.add("fade-out");
+          document.getElementById("mainCard").classList.add("visible");
+          setTimeout(() => document.getElementById("introScreen").style.display = "none", 800);
+        }, 450);
+      });
+
+      const track = document.getElementById("polaroidTrack");
+      const dotsContainer = document.getElementById("polaroidDots");
+      let currentSlide = 0, total = CONFIG.carouselPhotos.length;
+      CONFIG.carouselPhotos.forEach((src, i) => {
+        track.innerHTML += `<div class="polaroid-slide"><img src="${src}" alt="Foto"></div>`;
+        const dot = document.createElement("button");
+        dot.className = `dot ${i === 0 ? "active" : ""}`;
+        dot.addEventListener("click", () => goTo(i));
+        dotsContainer.appendChild(dot);
+      });
+      const cDots = dotsContainer.querySelectorAll(".dot");
+      function goTo(i) {
+        currentSlide = (i + total) % total;
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        cDots.forEach((d, idx) => d.classList.toggle("active", idx === currentSlide));
+      }
+      document.getElementById("prevSlide").addEventListener("click", () => goTo(currentSlide - 1));
+      document.getElementById("nextSlide").addEventListener("click", () => goTo(currentSlide + 1));
+
+      const env = document.getElementById("envelopeClosed");
+      env.addEventListener("click", () => {
+        env.classList.add("opening");
+        setTimeout(() => { env.style.display = "none"; document.getElementById("letterSheet").classList.add("open"); }, 500);
+      });
+    });
+  </script>
+</body>
+</html>

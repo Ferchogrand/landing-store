@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nuestra Boda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ivory: #FAF8F5;
+      --sage-dark: #3B4D3E;
+      --sage-soft: #6E8271;
+      --champagne: #E8DFD1;
+      --gold-accent: #B69554;
+      --text-muted: #7C7A74;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--sage-dark);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+    .app-shell { width: 100%; max-width: 440px; min-height: 100dvh; padding: 30px 22px 60px; }
+
+    .music-btn {
+      position: fixed; top: 16px; right: 16px; z-index: 50; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(182, 149, 84, 0.4); background: rgba(250, 248, 245, 0.9); color: var(--sage-dark);
+      display: none; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .music-btn.visible { display: flex; }
+
+    /* Pantalla 1: Sello de invitación */
+    .intro-screen {
+      position: fixed; inset: 0; background: var(--bg-ivory); z-index: 40;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .intro-screen.fade-out { opacity: 0; transform: scale(1.03); pointer-events: none; }
+    .intro-sub { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--sage-soft); margin-bottom: 8px; }
+    .intro-names { font-family: 'Great Vibes', cursive; font-size: 3rem; color: var(--sage-dark); margin-bottom: 28px; }
+
+    .envelope-cover {
+      width: 290px; height: 185px; background: var(--champagne); border-radius: 6px; position: relative;
+      box-shadow: 0 14px 32px rgba(59, 77, 62, 0.14); cursor: pointer; overflow: hidden;
+    }
+    .flap-top {
+      position: absolute; top: 0; left: 0; width: 100%; height: 110px; background: #DDD1BE;
+      clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 0.65s ease; z-index: 2;
+    }
+    .envelope-cover.open .flap-top { transform: rotateX(180deg); }
+    .monogram-seal {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #D4B77A, var(--gold-accent) 70%, #8C6F35);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22); z-index: 3; display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1rem; color: #FFFDF9; letter-spacing: 1px;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .envelope-cover.open .monogram-seal { transform: translate(-50%, -50%) scale(1.3); opacity: 0; }
+    .tap-note { margin-top: 18px; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--text-muted); font-size: 1rem; }
+
+    /* Pantalla 2: Contenido de la Invitación */
+    .main-card { display: none; opacity: 0; transition: opacity 0.9s ease; text-align: center; }
+    .main-card.visible { display: block; opacity: 1; }
+
+    .verse { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: var(--sage-soft); margin-bottom: 18px; padding: 0 12px; }
+    .couple-names { font-family: 'Great Vibes', cursive; font-size: 3.1rem; color: var(--sage-dark); line-height: 1.1; margin-bottom: 6px; }
+    .wedding-subtitle { font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold-accent); margin-bottom: 22px; }
+
+    .hero-photo {
+      width: 100%; max-width: 310px; aspect-ratio: 3/4; object-fit: cover; border-radius: 150px 150px 8px 8px;
+      border: 6px solid #FFFFFF; box-shadow: 0 12px 28px rgba(59, 77, 62, 0.12); margin-bottom: 26px;
+    }
+
+    /* Cuenta regresiva */
+    .countdown-box {
+      background: #FFFFFF; border: 1px solid var(--champagne); border-radius: 8px; padding: 18px 12px; margin-bottom: 24px;
+    }
+    .countdown-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--sage-soft); margin-bottom: 12px; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .cd-item span { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 600; color: var(--sage-dark); }
+    .cd-item small { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+
+    /* Itinerario */
+    .event-card {
+      background: #FFFFFF; border: 1px solid var(--champagne); border-radius: 8px; padding: 20px 16px; margin-bottom: 16px;
+    }
+    .event-icon { font-size: 1.5rem; margin-bottom: 6px; }
+    .event-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--sage-dark); }
+    .event-time { font-size: 0.8rem; font-weight: 500; color: var(--gold-accent); margin: 4px 0; }
+    .event-place { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; }
+
+    .btn-outline {
+      display: inline-block; text-decoration: none; border: 1px solid var(--sage-dark); color: var(--sage-dark);
+      font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 18px; border-radius: 999px;
+      transition: all 0.25s;
+    }
+    .btn-outline:hover { background: var(--sage-dark); color: #FFFFFF; }
+
+    .dress-code { margin: 22px 0; padding: 16px; background: var(--champagne); border-radius: 8px; }
+    .dress-code h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; margin-bottom: 4px; }
+    .dress-code p { font-size: 0.78rem; color: var(--sage-dark); }
+
+    .btn-rsvp {
+      display: block; width: 100%; max-width: 310px; margin: 24px auto 0; text-decoration: none;
+      background: var(--sage-dark); color: #FFFFFF; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 14px 20px; border-radius: 999px; box-shadow: 0 8px 20px rgba(59, 77, 62, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <button id="musicBtn" class="music-btn" aria-label="Música">🎵</button>
+  <audio id="bgMusic" loop preload="none"></audio>
+
+  <section id="introScreen" class="intro-screen">
+    <p class="intro-sub">Nos casamos</p>
+    <h1 id="introNames" class="intro-names">Camila & Mateo</h1>
+    <div id="envelopeCover" class="envelope-cover" role="button" tabindex="0">
+      <div class="flap-top"></div>
+      <div id="monogramSeal" class="monogram-seal">C & M</div>
+    </div>
+    <p class="tap-note">Toca el sello para abrir la invitación</p>
+  </section>
+
+  <main id="mainCard" class="app-shell main-card">
+    <p id="verseText" class="verse">"Dos almas con un solo pensamiento, dos corazones que laten como uno."</p>
+    <h2 id="coupleNames" class="couple-names">Camila & Mateo</h2>
+    <p id="weddingDateText" class="wedding-subtitle">Sábado 15 de Mayo • 2027</p>
+
+    <img id="heroPhoto" class="hero-photo" src="" alt="Novios" />
+
+    <div class="countdown-box">
+      <p class="countdown-label">Faltan</p>
+      <div class="countdown-grid">
+        <div class="cd-item"><span id="cdDays">00</span><small>Días</small></div>
+        <div class="cd-item"><span id="cdHours">00</span><small>Horas</small></div>
+        <div class="cd-item"><span id="cdMins">00</span><small>Min</small></div>
+        <div class="cd-item"><span id="cdSecs">00</span><small>Seg</small></div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-icon">⛪</div>
+      <h3 class="event-title">Ceremonia Religiosa</h3>
+      <p id="ceremonyTime" class="event-time">5:00 PM</p>
+      <p id="ceremonyPlace" class="event-place">Parroquia San José, Jardines del Valle</p>
+      <a id="ceremonyMap" href="#" target="_blank" class="btn-outline">Ver ubicación</a>
+    </div>
+
+    <div class="event-card">
+      <div class="event-icon">🥂</div>
+      <h3 class="event-title">Recepción</h3>
+      <p id="receptionTime" class="event-time">7:30 PM</p>
+      <p id="receptionPlace" class="event-place">Hacienda Los Olivos, Salón Principal</p>
+      <a id="receptionMap" href="#" target="_blank" class="btn-outline">Ver ubicación</a>
+    </div>
+
+    <div class="dress-code">
+      <h4>Código de Vestimenta</h4>
+      <p id="dressCodeText">Formal / Etiqueta (Se reserva el color blanco para la novia)</p>
+    </div>
+
+    <a id="rsvpBtn" href="#" target="_blank" class="btn-rsvp">Confirmar Asistencia</a>
+  </main>
+
+  <script>
+    const CONFIG = {
+      coupleNames: "Camila & Mateo",
+      monogram: "C & M",
+      verse: '"Dos almas con un solo pensamiento, dos corazones que laten como uno."',
+      weddingDateDisplay: "Sábado 15 de Mayo • 2027",
+      // Fecha objetivo para la cuenta regresiva (Formato: YYYY-MM-DDTHH:MM:SS)
+      targetDateISO: "2027-05-15T17:00:00",
+      heroPhotoUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+
+      ceremonyTime: "5:00 PM",
+      ceremonyPlace: "Parroquia San José, Jardines del Valle",
+      ceremonyMapUrl: "https://maps.google.com",
+
+      receptionTime: "7:30 PM",
+      receptionPlace: "Hacienda Los Olivos, Salón Principal",
+      receptionMapUrl: "https://maps.google.com",
+
+      dressCode: "Formal / Etiqueta (Reservamos el color blanco para la novia)",
+
+      // Número de WhatsApp con código de país (sin + ni espacios) para confirmar asistencia
+      whatsappNumber: "584120000000",
+      whatsappMessage: "¡Hola! Confirmo con mucha alegría mi asistencia a la boda de Camila y Mateo.",
+      musicUrl: ""
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.title = `Boda ${CONFIG.coupleNames}`;
+      document.getElementById("introNames").textContent = CONFIG.coupleNames;
+      document.getElementById("monogramSeal").textContent = CONFIG.monogram;
+      document.getElementById("verseText").textContent = CONFIG.verse;
+      document.getElementById("coupleNames").textContent = CONFIG.coupleNames;
+      document.getElementById("weddingDateText").textContent = CONFIG.weddingDateDisplay;
+      document.getElementById("heroPhoto").src = CONFIG.heroPhotoUrl;
+
+      document.getElementById("ceremonyTime").textContent = CONFIG.ceremonyTime;
+      document.getElementById("ceremonyPlace").textContent = CONFIG.ceremonyPlace;
+      document.getElementById("ceremonyMap").href = CONFIG.ceremonyMapUrl;
+
+      document.getElementById("receptionTime").textContent = CONFIG.receptionTime;
+      document.getElementById("receptionPlace").textContent = CONFIG.receptionPlace;
+      document.getElementById("receptionMap").href = CONFIG.receptionMapUrl;
+      document.getElementById("dressCodeText").textContent = CONFIG.dressCode;
+
+      document.getElementById("rsvpBtn").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.whatsappMessage)}`;
+
+      // Música
+      const bgMusic = document.getElementById("bgMusic");
+      const musicBtn = document.getElementById("musicBtn");
+      if (CONFIG.musicUrl) {
+        bgMusic.src = CONFIG.musicUrl;
+        musicBtn.addEventListener("click", () => bgMusic.paused ? bgMusic.play() : bgMusic.pause());
+      }
+
+      // Apertura de sobre
+      const cover = document.getElementById("envelopeCover");
+      const intro = document.getElementById("introScreen");
+      const main = document.getElementById("mainCard");
+      cover.addEventListener("click", () => {
+        cover.classList.add("open");
+        if (CONFIG.musicUrl) { musicBtn.classList.add("visible"); bgMusic.play().catch(() => {}); }
+        setTimeout(() => {
+          intro.classList.add("fade-out");
+          main.classList.add("visible");
+          setTimeout(() => intro.style.display = "none", 850);
+        }, 550);
+      });
+
+      // Cuenta regresiva
+      const target = new Date(CONFIG.targetDateISO).getTime();
+      setInterval(() => {
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

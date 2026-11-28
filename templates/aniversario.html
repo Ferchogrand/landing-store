@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Feliz Aniversario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-blush: #F7EFEA;
+      --wine-dark: #4A192C;
+      --rose-muted: #9E5B6B;
+      --gold-warm: #C29B61;
+      --paper-cream: #FCF8F5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: var(--bg-blush);
+      color: var(--wine-dark);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+    .app-shell { width: 100%; max-width: 440px; min-height: 100dvh; padding: 28px 22px 60px; }
+
+    /* Pantalla 1: Candado de fecha especial */
+    .intro-screen {
+      position: fixed; inset: 0; background: var(--bg-blush); z-index: 40;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .intro-screen.fade-out { opacity: 0; transform: scale(1.04); pointer-events: none; }
+    .lock-icon { font-size: 2.2rem; margin-bottom: 10px; transition: transform 0.3s; }
+    .intro-title { font-family: 'Great Vibes', cursive; font-size: 2.6rem; color: var(--wine-dark); margin-bottom: 4px; }
+    .intro-hint { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; color: var(--rose-muted); margin-bottom: 20px; text-align: center; }
+
+    .pin-dots { display: flex; gap: 12px; margin-bottom: 22px; }
+    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--wine-dark); transition: background 0.2s; }
+    .pin-dot.filled { background: var(--wine-dark); }
+    .pin-dots.error { animation: shake 0.35s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+
+    .keypad { display: grid; grid-template-columns: repeat(3, 64px); gap: 12px; }
+    .key-btn {
+      height: 54px; border-radius: 50%; border: 1px solid rgba(74, 25, 44, 0.22); background: var(--paper-cream);
+      font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--wine-dark);
+      cursor: pointer; transition: background 0.15s, transform 0.1s;
+    }
+    .key-btn:active { background: var(--wine-dark); color: #FFF; transform: scale(0.92); }
+    .key-btn.empty { visibility: hidden; }
+
+    /* Pantalla 2 */
+    .main-card { display: none; opacity: 0; transition: opacity 0.9s ease; }
+    .main-card.visible { display: block; opacity: 1; }
+    .card-header { text-align: center; margin-bottom: 22px; }
+    .card-title { font-family: 'Great Vibes', cursive; font-size: 2.7rem; color: var(--wine-dark); line-height: 1.1; }
+    .card-subtitle { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--rose-muted); margin-top: 4px; }
+
+    /* Contador juntos */
+    .together-box {
+      background: var(--paper-cream); border: 1px solid rgba(194, 155, 97, 0.4); border-radius: 8px;
+      padding: 16px 12px; text-align: center; margin-bottom: 22px; box-shadow: 0 8px 20px rgba(74, 25, 44, 0.06);
+    }
+    .together-label { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: var(--rose-muted); margin-bottom: 10px; }
+    .together-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .tg-num { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 600; color: var(--wine-dark); display: block; }
+    .tg-txt { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 1px; color: var(--rose-muted); }
+
+    /* Polaroid */
+    .polaroid-frame {
+      background: #FFFFFF; padding: 14px 14px 18px; border-radius: 4px; max-width: 320px; margin: 0 auto 24px;
+      box-shadow: 0 12px 28px rgba(74, 25, 44, 0.1);
+    }
+    .polaroid-viewport { width: 100%; aspect-ratio: 1/1; overflow: hidden; position: relative; }
+    .polaroid-track { display: flex; width: 100%; height: 100%; transition: transform 0.4s ease; }
+    .polaroid-slide { min-width: 100%; height: 100%; }
+    .polaroid-slide img { width: 100%; height: 100%; object-fit: cover; }
+    .carousel-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.8);
+      border: none; width: 28px; height: 28px; border-radius: 50%; color: var(--wine-dark); cursor: pointer;
+    }
+    .carousel-nav.prev { left: 8px; }
+    .carousel-nav.next { right: 8px; }
+    .polaroid-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #D9C5CA; border: none; cursor: pointer; }
+    .dot.active { background: var(--wine-dark); width: 16px; border-radius: 999px; }
+
+    /* Carta */
+    .envelope-section { max-width: 330px; margin: 0 auto; }
+    .envelope-closed {
+      width: 100%; height: 185px; background: #E6D2C7; border-radius: 6px; position: relative; cursor: pointer;
+      box-shadow: 0 12px 26px rgba(74, 25, 44, 0.14); overflow: hidden;
+    }
+    .envelope-flap {
+      position: absolute; top: 0; left: 0; width: 100%; height: 110px; background: #D8BFB2;
+      clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 0.6s ease; z-index: 2;
+    }
+    .wax-seal {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%;
+      background: var(--wine-dark); color: #F7EFEA; display: flex; align-items: center; justify-content: center; z-index: 3; font-size: 1rem;
+    }
+    .envelope-closed.opening .envelope-flap { transform: rotateX(180deg); }
+    .letter-sheet {
+      display: none; background: var(--paper-cream); border: 1px solid rgba(194, 155, 97, 0.4); border-radius: 6px;
+      padding: 24px 20px; box-shadow: 0 12px 28px rgba(74, 25, 44, 0.1);
+    }
+    .letter-sheet.open { display: block; }
+    .letter-body { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; line-height: 1.65; white-space: pre-line; margin-bottom: 16px; }
+    .letter-highlight { font-family: 'Great Vibes', cursive; font-size: 1.75rem; text-align: center; color: var(--wine-dark); }
+  </style>
+</head>
+<body>
+  <section id="introScreen" class="intro-screen">
+    <div id="lockIcon" class="lock-icon">🔒</div>
+    <h1 class="intro-title">Nuestra Historia</h1>
+    <p id="pinHint" class="intro-hint">Ingresa nuestra fecha especial (DDMM)<br><small>Pista: 14 de Febrero → 1402</small></p>
+
+    <div id="pinDots" class="pin-dots">
+      <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+    </div>
+
+    <div class="keypad" id="keypad">
+      <button class="key-btn">1</button><button class="key-btn">2</button><button class="key-btn">3</button>
+      <button class="key-btn">4</button><button class="key-btn">5</button><button class="key-btn">6</button>
+      <button class="key-btn">7</button><button class="key-btn">8</button><button class="key-btn">9</button>
+      <button class="key-btn empty"></button><button class="key-btn">0</button><button class="key-btn" id="clearPin">⌫</button>
+    </div>
+  </section>
+
+  <main id="mainCard" class="app-shell main-card">
+    <header class="card-header">
+      <h2 id="mainTitle" class="card-title">Feliz Aniversario, Mi Amor</h2>
+      <p id="mainDate" class="card-subtitle">3 Años Juntos</p>
+    </header>
+
+    <div class="together-box">
+      <p class="together-label">Amándote desde hace...</p>
+      <div class="together-grid">
+        <div><span id="tgYears" class="tg-num">0</span><span class="tg-txt">Años</span></div>
+        <div><span id="tgDays" class="tg-num">0</span><span class="tg-txt">Días</span></div>
+        <div><span id="tgHours" class="tg-num">0</span><span class="tg-txt">Horas</span></div>
+        <div><span id="tgMins" class="tg-num">0</span><span class="tg-txt">Min</span></div>
+      </div>
+    </div>
+
+    <div class="polaroid-frame">
+      <div class="polaroid-viewport">
+        <div class="polaroid-track" id="polaroidTrack"></div>
+        <button class="carousel-nav prev" id="prevSlide">&#10094;</button>
+        <button class="carousel-nav next" id="nextSlide">&#10095;</button>
+      </div>
+      <div class="polaroid-dots" id="polaroidDots"></div>
+    </div>
+
+    <section class="envelope-section">
+      <div id="envelopeClosed" class="envelope-closed" role="button" tabindex="0">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">❤</div>
+      </div>
+      <article id="letterSheet" class="letter-sheet">
+        <div id="letterBody" class="letter-body"></div>
+        <p id="letterHighlight" class="letter-highlight"></p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const CONFIG = {
+      secretPin: "1402", // Clave de 4 dígitos (Ej: día y mes de aniversario)
+      pinHintHTML: "Ingresa nuestra fecha especial (DDMM)<br><small>Pista: El día que todo comenzó</small>",
+      mainTitle: "Feliz Aniversario, Mi Amor",
+      subtitle: "Un año más a tu lado",
+      // Fecha en la que iniciaron su relación (YYYY-MM-DDTHH:MM:SS)
+      relationshipStartISO: "2023-02-14T18:00:00",
+      carouselPhotos: [
+        "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
+      ],
+      letterText: `Mirar atrás y ver todo lo que hemos construido me llena el corazón de orgullo.\n\nGracias por ser mi compañero de aventuras, mi calma en los días difíciles y mi sonrisa favorita cada mañana.`,
+      letterHighlight: "Te elegiría hoy y en todas mis vidas."
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("pinHint").innerHTML = CONFIG.pinHintHTML;
+      document.getElementById("mainTitle").textContent = CONFIG.mainTitle;
+      document.getElementById("mainDate").textContent = CONFIG.subtitle;
+      document.getElementById("letterBody").textContent = CONFIG.letterText;
+      document.getElementById("letterHighlight").textContent = CONFIG.letterHighlight;
+
+      // Lógica del PIN
+      let entered = "";
+      const dots = document.querySelectorAll(".pin-dot");
+      const pinDotsContainer = document.getElementById("pinDots");
+
+      document.querySelectorAll(".key-btn:not(.empty)").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.id === "clearPin") {
+            entered = entered.slice(0, -1);
+          } else if (entered.length < 4) {
+            entered += btn.textContent;
+          }
+          dots.forEach((d, i) => d.classList.toggle("filled", i < entered.length));
+
+          if (entered.length === 4) {
+            if (entered === CONFIG.secretPin) {
+              document.getElementById("lockIcon").textContent = "🔓";
+              if (typeof confetti === "function") confetti({ particleCount: 55, spread: 65, origin: { y: 0.6 }, colors: ["#4A192C", "#C29B61", "#9E5B6B"] });
+              setTimeout(() => {
+                document.getElementById("introScreen").classList.add("fade-out");
+                document.getElementById("mainCard").classList.add("visible");
+                setTimeout(() => document.getElementById("introScreen").style.display = "none", 800);
+              }, 350);
+            } else {
+              pinDotsContainer.classList.add("error");
+              setTimeout(() => {
+                pinDotsContainer.classList.remove("error");
+                entered = "";
+                dots.forEach(d => d.classList.remove("filled"));
+              }, 400);
+            }
+          }
+        });
+      });
+
+      // Contador de tiempo juntos
+      const start = new Date(CONFIG.relationshipStartISO).getTime();
+      function updateTogether() {
+        const diff = Math.max(0, Date.now() - start);
+        const totalDays = Math.floor(diff / 86400000);
+        const years = Math.floor(totalDays / 365);
+        const remDays = totalDays % 365;
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        document.getElementById("tgYears").textContent = years;
+        document.getElementById("tgDays").textContent = remDays;
+        document.getElementById("tgHours").textContent = hours;
+        document.getElementById("tgMins").textContent = mins;
+      }
+      updateTogether();
+      setInterval(updateTogether, 30000);
+
+      // Carrusel y sobre
+      const track = document.getElementById("polaroidTrack");
+      const dotsContainer = document.getElementById("polaroidDots");
+      let currentSlide = 0, total = CONFIG.carouselPhotos.length;
+      CONFIG.carouselPhotos.forEach((src, i) => {
+        track.innerHTML += `<div class="polaroid-slide"><img src="${src}" alt="Foto"></div>`;
+        const dot = document.createElement("button");
+        dot.className = `dot ${i === 0 ? "active" : ""}`;
+        dot.addEventListener("click", () => goTo(i));
+        dotsContainer.appendChild(dot);
+      });
+      const cDots = dotsContainer.querySelectorAll(".dot");
+      function goTo(i) {
+        currentSlide = (i + total) % total;
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        cDots.forEach((d, idx) => d.classList.toggle("active", idx === currentSlide));
+      }
+      document.getElementById("prevSlide").addEventListener("click", () => goTo(currentSlide - 1));
+      document.getElementById("nextSlide").addEventListener("click", () => goTo(currentSlide + 1));
+
+      const env = document.getElementById("envelopeClosed");
+      env.addEventListener("click", () => {
+        env.classList.add("opening");
+        setTimeout(() => { env.style.display = "none"; document.getElementById("letterSheet").classList.add("open"); }, 500);
+      });
+    });
+  </script>
+</body>
+</html>

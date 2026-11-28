@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tengo algo que decirte...</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-pink: #FDF2F4;
+      --red-love: #E11D48;
+      --rose-deep: #881337;
+      --pink-soft: #FCE7F3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: var(--bg-pink);
+      color: var(--rose-deep);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+    .app-shell { width: 100%; max-width: 440px; min-height: 100dvh; padding: 30px 22px 60px; }
+
+    /* Pantalla 1: Pregunta con botón esquivo */
+    .intro-screen {
+      position: fixed; inset: 0; background: var(--bg-pink); z-index: 40;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;
+      transition: opacity 0.8s ease;
+    }
+    .intro-screen.fade-out { opacity: 0; pointer-events: none; }
+    .big-heart { font-size: 3.5rem; animation: pulse 1.3s infinite; margin-bottom: 14px; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+    .question-name { font-family: 'Great Vibes', cursive; font-size: 2.8rem; color: var(--red-love); margin-bottom: 6px; }
+    .question-text { font-family: 'Lora', serif; font-style: italic; font-size: 1.3rem; color: var(--rose-deep); margin-bottom: 32px; }
+
+    .btn-group { display: flex; gap: 18px; align-items: center; justify-content: center; position: relative; min-height: 60px; width: 100%; }
+    .btn-yes {
+      background: var(--red-love); color: #FFFFFF; border: none; padding: 14px 34px; border-radius: 999px;
+      font-size: 1rem; font-weight: 600; cursor: pointer; box-shadow: 0 8px 20px rgba(225, 29, 72, 0.3);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 2;
+    }
+    .btn-no {
+      background: #FFFFFF; color: var(--rose-deep); border: 1px solid rgba(136, 19, 55, 0.25); padding: 12px 26px;
+      border-radius: 999px; font-size: 0.9rem; cursor: pointer; transition: transform 0.2s ease;
+    }
+
+    /* Pantalla 2 */
+    .main-card { display: none; opacity: 0; transition: opacity 0.9s ease; text-align: center; }
+    .main-card.visible { display: block; opacity: 1; }
+    .yay-title { font-family: 'Great Vibes', cursive; font-size: 3rem; color: var(--red-love); margin-bottom: 6px; }
+    .yay-sub { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--rose-deep); margin-bottom: 22px; }
+
+    .love-photo {
+      width: 100%; max-width: 300px; aspect-ratio: 1/1; object-fit: cover; border-radius: 16px;
+      border: 6px solid #FFFFFF; box-shadow: 0 12px 28px rgba(136, 19, 55, 0.12); margin-bottom: 24px;
+    }
+
+    .love-letter {
+      background: #FFFFFF; border-radius: 14px; padding: 24px 20px; text-align: left;
+      box-shadow: 0 10px 26px rgba(136, 19, 55, 0.07); margin-bottom: 24px;
+    }
+    .love-letter p { font-family: 'Lora', serif; font-style: italic; font-size: 1.06rem; line-height: 1.65; white-space: pre-line; }
+
+    /* Cupón romántico */
+    .coupon-card {
+      background: linear-gradient(135deg, #FFF1F2, #FFE4E6); border: 2px dashed var(--red-love);
+      border-radius: 12px; padding: 18px; position: relative;
+    }
+    .coupon-tag { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--red-love); font-weight: 600; }
+    .coupon-title { font-family: 'Lora', serif; font-size: 1.25rem; font-weight: 600; margin: 6px 0; }
+    .coupon-desc { font-size: 0.8rem; color: var(--rose-deep); }
+  </style>
+</head>
+<body>
+  <section id="introScreen" class="intro-screen">
+    <div class="big-heart">❤️</div>
+    <h1 id="targetName" class="question-name">Sofía</h1>
+    <p id="questionText" class="question-text">¿Quieres ser mi novia?</p>
+
+    <div class="btn-group">
+      <button id="btnYes" class="btn-yes">¡Sí, quiero!</button>
+      <button id="btnNo" class="btn-no">No</button>
+    </div>
+  </section>
+
+  <main id="mainCard" class="app-shell main-card">
+    <h2 id="yayTitle" class="yay-title">¡Dijiste que Sí!</h2>
+    <p id="yayDate" class="yay-sub">Hoy comienza nuestra mejor historia</p>
+
+    <img id="lovePhoto" class="love-photo" src="" alt="Nosotros" />
+
+    <div class="love-letter">
+      <p id="letterBody"></p>
+    </div>
+
+    <div class="coupon-card">
+      <span class="coupon-tag">🎟️ Vale Romántico</span>
+      <h3 id="couponTitle" class="coupon-title">Cita Especial Todo Incluido</h3>
+      <p id="couponDesc" class="coupon-desc">Válido para cenar en tu lugar favorito y celebrar nuestro primer día oficial.</p>
+    </div>
+  </main>
+
+  <script>
+    const CONFIG = {
+      personName: "Sofía",
+      question: "¿Quieres ser mi novia?",
+      yesButtonText: "¡Sí, quiero!",
+      acceptedTitle: "¡Dijiste que Sí!",
+      acceptedSubtitle: "Nuestro día #1",
+      photoUrl: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80",
+      letterText: `Desde que llegaste a mi vida, cada día tiene un brillo distinto. Me encanta tu risa, tu forma de ver el mundo y lo bien que se siente estar contigo.\n\nNo quería dejar pasar ni un segundo más sin preguntártelo oficialmente: quiero caminar contigo, cuidarte y hacerte feliz.`,
+      couponTitle: "Cita Especial Todo Incluido",
+      couponDesc: "Válido para cenar en tu lugar favorito y celebrar nuestro comienzo."
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("targetName").textContent = CONFIG.personName;
+      document.getElementById("questionText").textContent = CONFIG.question;
+      document.getElementById("btnYes").textContent = CONFIG.yesButtonText;
+      document.getElementById("yayTitle").textContent = CONFIG.acceptedTitle;
+      document.getElementById("yayDate").textContent = CONFIG.acceptedSubtitle;
+      document.getElementById("lovePhoto").src = CONFIG.photoUrl;
+      document.getElementById("letterBody").textContent = CONFIG.letterText;
+      document.getElementById("couponTitle").textContent = CONFIG.couponTitle;
+      document.getElementById("couponDesc").textContent = CONFIG.couponDesc;
+
+      const btnNo = document.getElementById("btnNo");
+      const btnYes = document.getElementById("btnYes");
+      let yesScale = 1;
+
+      function dodgeNo() {
+        const x = (Math.random() - 0.5) * 200;
+        const y = (Math.random() - 0.5) * 220;
+        btnNo.style.transform = `translate(${x}px, ${y}px)`;
+        yesScale += 0.14;
+        btnYes.style.transform = `scale(${yesScale})`;
+      }
+
+      btnNo.addEventListener("mouseover", dodgeNo);
+      btnNo.addEventListener("touchstart", (e) => { e.preventDefault(); dodgeNo(); });
+      btnNo.addEventListener("click", dodgeNo);
+
+      btnYes.addEventListener("click", () => {
+        if (typeof confetti === "function") confetti({ particleCount: 85, spread: 80, origin: { y: 0.6 }, colors: ["#E11D48", "#FB7185", "#FFF1F2"] });
+        document.getElementById("introScreen").classList.add("fade-out");
+        document.getElementById("mainCard").classList.add("visible");
+        setTimeout(() => document.getElementById("introScreen").style.display = "none", 800);
+      });
+    });
+  </script>
+</body>
+</html>
