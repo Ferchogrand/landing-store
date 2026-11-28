@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+            <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+                <meta content="mobile_tab" name="shell-type">
+                    <style>
+                        @layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+                    </style>
+                    <link href="https://fonts.googleapis.com" rel="preconnect">
+                        <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+                            <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+                                <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+                                    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+                                        <script src="https://cdn.tailwindcss.com">
+                                        </script>
+                                        <script id="tailwind-config">
+                                            tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-variant": "#f2e8f2", "primary-fixed": "#ffd6ee", "surface-container-highest": "#ece2ec", "secondary-fixed-dim": "#c8a8e8", "on-secondary-fixed-variant": "#4a3068", "surface-dim": "#e0d6e0", "background": "#fef7ff", "surface-tint": "#e040a0", "on-tertiary-container": "#00334d", "on-secondary": "#ffffff", "tertiary-container": "#40c0ee", "on-background": "#2e1a28", "surface": "#fef7ff", "on-secondary-fixed": "#1a1030", "inverse-surface": "#2e1a28", "primary": "#e040a0", "error-container": "#ffe8e8", "on-primary-container": "#2e1a28", "on-secondary-container": "#2e2040", "surface-container-high": "#f2e8f2", "on-error-container": "#9b1c1c", "on-primary-fixed-variant": "#a02070", "tertiary-fixed": "#c8eaff", "surface-container": "#f8eef8", "on-tertiary": "#ffffff", "on-tertiary-fixed": "#001a33", "surface-bright": "#fef7ff", "primary-fixed-dim": "#f0a0cc", "surface-container-lowest": "#ffffff", "error": "#e53e3e", "inverse-primary": "#f0a0cc", "secondary-container": "#eedcff", "primary-container": "#f080c0", "on-surface": "#2e1a28", "secondary-fixed": "#eedcff", "outline-variant": "#dcc8e0", "outline": "#907898", "on-primary": "#ffffff", "on-tertiary-fixed-variant": "#005580", "on-surface-variant": "#604868", "secondary": "#7c52aa", "tertiary-fixed-dim": "#80d0f0", "surface-container-low": "#fbf2fb", "on-primary-fixed": "#3d0028", "tertiary": "#0096cc", "inverse-on-surface": "#fef7ff", "on-error": "#ffffff" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: {}, fontFamily: { "headline": ["DM Sans"], "display": ["DM Sans"], "body": ["DM Sans"], "label": ["DM Sans"] }, fontSize: {} } } }
+                                        </script>
+                                    </link>
+                                </link>
+                            </link>
+                        </link>
+                    </link>
+                </meta>
+            </meta>
+        </meta>
+    </head>
+    <body class="bg-surface font-body text-on-surface flex flex-col min-h-screen">
+        <header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(224,64,160,0.06)] pt-safe">
+            <div class="h-16 px-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <img alt="Lumina Moda & Joyas Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBoCSgphWsxtTLEiPfvsxjdSiQxZwP0UW6YV9x-DUryox4JlcWzgW-gG1MR72hOp-4I_xlE7Yw4wOIySY62YBqeuwECs5Ub12nJiluekeDDqxEiums1ivSUkWQOJu0UHfDWp4pYknPdhrcBOFF1aKki5wBkGgOy-nf9BVqFZLo2u-utAT29VhA79XKRdqz-yLEAlST0kDHkVfe20CuQY8rJjOP5_GlstPvEZIzTodZ_">
+                        <div class="flex flex-col">
+                            <span class="text-sm font-headline font-bold tracking-tight text-on-surface leading-tight">
+                                Lumina
+                            </span>
+                            <span class="text-[10px] font-label uppercase tracking-widest text-primary font-semibold">
+                                Moda & Joyas
+                            </span>
+                        </div>
+                    </img>
+                </div>
+            </div>
+        </header>
+        <main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen">
+            <div class="flex flex-col w-full">
+                <!-- 1. HERO SECTION -->
+                <section class="relative px-4 pt-4 pb-8 overflow-hidden">
+                    <!-- Ambient Candy Blurs -->
+                    <div class="absolute -top-12 -left-12 w-48 h-48 bg-primary-fixed/60 rounded-full blur-3xl pointer-events-none -z-10">
+                    </div>
+                    <div class="absolute top-40 -right-12 w-52 h-52 bg-secondary-fixed/50 rounded-full blur-3xl pointer-events-none -z-10">
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <!-- Top Pill Badge -->
+                        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-xs font-bold shadow-[0_2px_12px_rgba(224,64,160,0.15)] mb-3 animate-pulse">
+                            <span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;">
+                                arrow_back_ios_new
+                            </span>
+                            <span>
+                                Nueva Colección Primavera - Verano
+                            </span>
+                        </div>
+                        <!-- Main Headline -->
+                        <h1 class="font-headline font-extrabold text-3xl sm:text-4xl text-on-surface leading-tight tracking-tight mb-2">
+                            Estilo que
+                            <span class="text-primary bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent">
+                                Brilla
+                            </span>
+                            ,
+                            <br>
+                                Moda que Inspira
+                            </br>
+                        </h1>
+                        <!-- Description -->
+                        <p class="font-body text-sm sm:text-base text-on-surface-variant max-w-sm mb-6 leading-relaxed">
+                            Descubre prendas exclusivas y piezas de bisutería fina diseñadas para resaltar tu autenticidad cada día.
+                        </p>
+                        <!-- Main Image Visual with Overlapping Badges -->
+                        <div class="relative w-full max-w-sm mx-auto mb-6">
+                            <!-- Candy Gradient Frame Ring -->
+                            <div class="p-2 rounded-xl bg-gradient-to-tr from-primary-fixed via-surface-container-low to-secondary-fixed shadow-[0_12px_36px_rgba(224,64,160,0.18)]">
+                                <div class="relative overflow-hidden rounded-lg aspect-square">
+                                    <img alt="Lumina Moda & Joyas - Modelo con accesorios de moda" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvkWtnB2vH0cqj_TDx4wdYSFp5GpWSmle_xS9x35pg5HOwYrEq5G0P7qVg3xfljigwYVKRyJ6k8lnH2a_ArNtrOoxSQqjNifVLl2heLnzBJzodsuAtgqCkz8D36WLIkToY6eW8TdzY2h-Kd9kbto0Dhhj-s1zZLEkt2JjchBJmDmUvlK5FC-EfO4i6UOU8QrlAgWjMSNlUkpoRfAKbYUniflMTeJNxZUVojtGahxY">
+                                        <!-- Subtle luminous gradient scrim at bottom of image -->
+                                        <div class="absolute inset-0 bg-gradient-to-t from-on-surface/40 via-transparent to-transparent">
+                                        </div>
+                                    </img>
+                                </div>
+                            </div>
+                            <!-- Floating Badge Top-Left -->
+                            <div class="absolute -top-2 -left-2 bg-surface/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-[0_6px_18px_rgba(124,82,170,0.22)] flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-primary animate-ping">
+                                </span>
+                                <span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">
+                                    favorite
+                                </span>
+                                <span class="text-xs font-bold text-on-surface">
+                                    +2,500 Clientes Felices
+                                </span>
+                            </div>
+                            <!-- Floating Badge Bottom-Right -->
+                            <div class="absolute -bottom-3 right-1 bg-surface/95 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-[0_6px_18px_rgba(224,64,160,0.22)] flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">
+                                    verified
+                                </span>
+                                <span class="text-xs font-bold text-on-surface">
+                                    100% Calidad Garantizada
+                                </span>
+                            </div>
+                        </div>
+                        <!-- Quick Action CTA -->
+                        <a class="w-full max-w-xs flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-primary text-on-primary font-headline font-bold text-base shadow-[0_8px_24px_rgba(224,64,160,0.35)] hover:scale-[1.02] active:scale-95 transition-all duration-200" href="https://wa.me/1234567890?text=Hola%2C%20quiero%20gestionar%20mi%20compra" rel="noopener noreferrer" target="_blank">
+                            <span>
+                                ¡Quiero mi look exclusivo!
+                            </span>
+                            <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">
+                                arrow_forward
+                            </span>
+                        </a>
+                        <!-- Micro Perk Bar -->
+                        <div class="flex items-center justify-center gap-5 mt-4 text-[11px] font-medium text-on-surface-variant">
+                            <span class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm text-tertiary">
+                                    local_shipping
+                                </span>
+                                Envíos rápidos
+                            </span>
+                            <span class="w-1 h-1 rounded-full bg-outline-variant">
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm text-secondary">
+                                    security
+                                </span>
+                                Compra 100% segura
+                            </span>
+                        </div>
+                    </div>
+                </section>
+                <!-- 2. BENEFICIOS DEL NEGOCIO -->
+                <section class="px-4 py-6 bg-surface-container-low/70">
+                    <div class="max-w-md mx-auto">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-xs font-label uppercase tracking-wider text-secondary font-bold">
+                                    ¿Por qué Lumina?
+                                </span>
+                                <h2 class="font-headline font-bold text-xl text-on-surface">
+                                    Ventajas Hechas Para Ti
+                                </h2>
+                            </div>
+                            <div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined text-[20px]">
+                                    diamond
+                                </span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <!-- Beneficio 1 -->
+                            <div class="p-4 rounded-lg bg-surface-container-lowest shadow-[0_4px_16px_rgba(224,64,160,0.06)] flex items-start gap-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+                                <div class="w-10 h-10 rounded-full bg-primary-fixed/80 flex-shrink-0 flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined text-[22px]">
+                                        checkroom
+                                    </span>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="font-headline font-bold text-sm text-on-surface leading-tight mb-1">
+                                        Diversidad de Estilos
+                                    </h3>
+                                    <p class="font-body text-xs text-on-surface-variant leading-relaxed">
+                                        Moda versátil desde casual chic hasta eventos especiales, con bisutería en tendencia que complementa todo outfit.
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Beneficio 2 -->
+                            <div class="p-4 rounded-lg bg-surface-container-lowest shadow-[0_4px_16px_rgba(124,82,170,0.06)] flex items-start gap-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+                                <div class="w-10 h-10 rounded-full bg-secondary-fixed flex-shrink-0 flex items-center justify-center text-secondary">
+                                    <span class="material-symbols-outlined text-[22px]">
+                                        bolt
+                                    </span>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="font-headline font-bold text-sm text-on-surface leading-tight mb-1">
+                                        Entrega Inmediata
+                                    </h3>
+                                    <p class="font-body text-xs text-on-surface-variant leading-relaxed">
+                                        Envíos express el mismo día en zona metropolitana y envíos a todo el país con seguimiento satelital continuo.
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Beneficio 3 -->
+                            <div class="p-4 rounded-lg bg-surface-container-lowest shadow-[0_4px_16px_rgba(0,150,204,0.06)] flex items-start gap-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+                                <div class="w-10 h-10 rounded-full bg-tertiary-fixed flex-shrink-0 flex items-center justify-center text-tertiary">
+                                    <span class="material-symbols-outlined text-[22px]">
+                                        support_agent
+                                    </span>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="font-headline font-bold text-sm text-on-surface leading-tight mb-1">
+                                        Atención Especial
+                                    </h3>
+                                    <p class="font-body text-xs text-on-surface-variant leading-relaxed">
+                                        Asesoría personalizada 1 a 1 de estilo para encontrar prendas y accesorios que destaquen tus mejores rasgos.
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Beneficio 4 -->
+                            <div class="p-4 rounded-lg bg-surface-container-lowest shadow-[0_4px_16px_rgba(224,64,160,0.06)] flex items-start gap-3.5 transition-transform duration-200 hover:-translate-y-0.5">
+                                <div class="w-10 h-10 rounded-full bg-primary-fixed/80 flex-shrink-0 flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined text-[22px]">
+                                        credit_card
+                                    </span>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="font-headline font-bold text-sm text-on-surface leading-tight mb-1">
+                                        Diversos Métodos de Pago
+                                    </h3>
+                                    <p class="font-body text-xs text-on-surface-variant leading-relaxed">
+                                        Tarjetas, transferencias, meses sin intereses y opción de pago contra entrega segura al recibir tu pedido.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- 3. CONEXIÓN SOCIAL & WHATSAPP -->
+                <section class="px-4 py-8">
+                    <div class="max-w-md mx-auto p-5 rounded-lg bg-surface-container shadow-[0_8px_24px_rgba(124,82,170,0.1)] text-center relative overflow-hidden">
+                        <!-- Glow ambient -->
+                        <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-primary-fixed/60 rounded-full blur-2xl pointer-events-none">
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold mb-2">
+                            <span class="material-symbols-outlined text-sm">
+                                hub
+                            </span>
+                            <span>
+                                Comunidad Activa
+                            </span>
+                        </div>
+                        <h2 class="font-headline font-bold text-xl text-on-surface mb-1">
+                            Conéctate con Nuestra Comunidad
+                        </h2>
+                        <p class="font-body text-xs text-on-surface-variant max-w-xs mx-auto mb-5">
+                            Atención personalizada al instante y contenido exclusivo diario con tips y lanzamientos secretos.
+                        </p>
+                        <!-- Botón WhatsApp Destacado -->
+                        <a class="flex items-center justify-between p-3.5 mb-5 rounded-full bg-primary text-on-primary shadow-[0_6px_20px_rgba(224,64,160,0.35)] transition-transform duration-200 hover:scale-[1.02] active:scale-95 text-left" href="https://wa.me/1234567890?text=Hola%2C%20quiero%20gestionar%20mi%20compra">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-surface-container-lowest/20 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-2xl text-on-primary">
+                                        chat
+                                    </span>
+                                </div>
+                                <div>
+                                    <div class="font-headline font-bold text-sm leading-tight text-on-primary">
+                                        Pedir asesoría y catálogo
+                                    </div>
+                                    <div class="font-label text-[11px] text-on-primary/90">
+                                        Respuesta en menos de 5 minutos
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-surface-container-lowest/20 flex items-center justify-center mr-1">
+                                <span class="material-symbols-outlined text-lg">
+                                    arrow_forward
+                                </span>
+                            </div>
+                        </a>
+                        <!-- Redes Sociales en Fila Estilizada -->
+                        <div class="text-[11px] font-label font-bold text-on-surface-variant uppercase tracking-wider mb-3">
+                            Síguenos en redes
+                        </div>
+                        <div class="grid grid-cols-4 gap-2">
+                            <!-- Instagram -->
+                            <a class="flex flex-col items-center justify-center p-2.5 rounded-lg bg-surface-container-lowest hover:bg-primary-fixed/40 transition-colors shadow-sm" href="#">
+                                <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-1">
+                                    <span class="material-symbols-outlined text-lg">
+                                        photo_camera
+                                    </span>
+                                </div>
+                                <span class="text-[10px] font-bold text-on-surface leading-tight">
+                                    Instagram
+                                </span>
+                                <span class="text-[9px] text-on-surface-variant">
+                                    48.2k
+                                </span>
+                            </a>
+                            <!-- TikTok -->
+                            <a class="flex flex-col items-center justify-center p-2.5 rounded-lg bg-surface-container-lowest hover:bg-secondary-fixed/40 transition-colors shadow-sm" href="#">
+                                <div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary mb-1">
+                                    <span class="material-symbols-outlined text-lg">
+                                        play_circle
+                                    </span>
+                                </div>
+                                <span class="text-[10px] font-bold text-on-surface leading-tight">
+                                    TikTok
+                                </span>
+                                <span class="text-[9px] text-on-surface-variant">
+                                    92.5k
+                                </span>
+                            </a>
+                            <!-- Facebook -->
+                            <a class="flex flex-col items-center justify-center p-2.5 rounded-lg bg-surface-container-lowest hover:bg-tertiary-fixed/40 transition-colors shadow-sm" href="#">
+                                <div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary mb-1">
+                                    <span class="material-symbols-outlined text-lg">
+                                        public
+                                    </span>
+                                </div>
+                                <span class="text-[10px] font-bold text-on-surface leading-tight">
+                                    Facebook
+                                </span>
+                                <span class="text-[9px] text-on-surface-variant">
+                                    31.4k
+                                </span>
+                            </a>
+                            <!-- Pinterest -->
+                            <a class="flex flex-col items-center justify-center p-2.5 rounded-lg bg-surface-container-lowest hover:bg-primary-fixed/40 transition-colors shadow-sm" href="#">
+                                <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-1">
+                                    <span class="material-symbols-outlined text-lg">
+                                        push_pin
+                                    </span>
+                                </div>
+                                <span class="text-[10px] font-bold text-on-surface leading-tight">
+                                    Pinterest
+                                </span>
+                                <span class="text-[9px] text-on-surface-variant">
+                                    15.8k
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+                <!-- 4. TESTIMONIOS -->
+                <section class="px-4 py-6 bg-surface-container-low/70">
+                    <div class="max-w-md mx-auto">
+                        <div class="text-center mb-5">
+                            <span class="text-xs font-label uppercase tracking-widest text-primary font-bold">
+                                Historias Reales
+                            </span>
+                            <h2 class="font-headline font-bold text-xl text-on-surface">
+                                Lo que Dicen Nuestras Clientas
+                            </h2>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <!-- Testimonio 1 -->
+                            <div class="p-4 rounded-lg bg-surface-container-lowest shadow-[0_4px_16px_rgba(224,64,160,0.06)]">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-9 h-9 rounded-full bg-primary-fixed text-primary font-bold flex items-center justify-center text-xs shadow-sm">
+                                            CR
+                                        </div>
+                                        <div>
+                                            <div class="font-headline font-bold text-xs text-on-surface leading-tight">
+                                                Camila Rojas
+                                            </div>
+                                            <div class="flex items-center gap-0.5 text-amber-500">
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="text-[10px] font-bold text-on-surface ml-1">
+                                                    5.0
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                            verified
+                                        </span>
+                                        Verificada
+                                    </span>
+                                </div>
+                                <p class="font-body text-xs text-on-surface-variant leading-relaxed italic">
+                                    "La calidad de las prendas superó mis expectativas y los collares no se despintan para nada. ¡El empaque es bellísimo!"
+                                </p>
+                            </div>
+                            <!-- Testimonio 2 -->
+                            <div class="p-4 rounded-lg bg-surface-container-lowest shadow-[0_4px_16px_rgba(124,82,170,0.06)]">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-9 h-9 rounded-full bg-secondary-fixed text-secondary font-bold flex items-center justify-center text-xs shadow-sm">
+                                            VS
+                                        </div>
+                                        <div>
+                                            <div class="font-headline font-bold text-xs text-on-surface leading-tight">
+                                                Valentina Soto
+                                            </div>
+                                            <div class="flex items-center gap-0.5 text-amber-500">
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star_half
+                                                </span>
+                                                <span class="text-[10px] font-bold text-on-surface ml-1">
+                                                    4.8
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                            verified
+                                        </span>
+                                        Verificada
+                                    </span>
+                                </div>
+                                <p class="font-body text-xs text-on-surface-variant leading-relaxed italic">
+                                    "Me asesoraron por WhatsApp para elegir mi outfit de grado y fue un éxito total. Entrega súper puntual y el trato un 10."
+                                </p>
+                            </div>
+                            <!-- Testimonio 3 -->
+                            <div class="p-4 rounded-lg bg-surface-container-lowest shadow-[0_4px_16px_rgba(0,150,204,0.06)]">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-9 h-9 rounded-full bg-tertiary-fixed text-tertiary font-bold flex items-center justify-center text-xs shadow-sm">
+                                            MD
+                                        </div>
+                                        <div>
+                                            <div class="font-headline font-bold text-xs text-on-surface leading-tight">
+                                                Mariana Duarte
+                                            </div>
+                                            <div class="flex items-center gap-0.5 text-amber-500">
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                                    star
+                                                </span>
+                                                <span class="text-[10px] font-bold text-on-surface ml-1">
+                                                    5.0
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">
+                                            verified
+                                        </span>
+                                        Verificada
+                                    </span>
+                                </div>
+                                <p class="font-body text-xs text-on-surface-variant leading-relaxed italic">
+                                    "Comprar aquí es una experiencia increíble. La ropa tiene un calce perfecto y la bisutería parece joyería de lujo."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- 5. PREGUNTAS FRECUENTES (FAQ) -->
+                <section class="px-4 py-8">
+                    <div class="max-w-md mx-auto">
+                        <div class="text-center mb-5">
+                            <span class="text-xs font-label uppercase tracking-widest text-secondary font-bold">
+                                Resolvemos tus dudas
+                            </span>
+                            <h2 class="font-headline font-bold text-xl text-on-surface">
+                                Preguntas Frecuentes
+                            </h2>
+                        </div>
+                        <div class="space-y-2.5" id="faq-container">
+                            <!-- FAQ 1 -->
+                            <div class="rounded-lg bg-surface-container-high transition-colors overflow-hidden">
+                                <button class="faq-toggle w-full p-4 text-left flex items-center justify-between gap-3 focus:outline-none" type="button">
+                                    <span class="font-headline font-bold text-xs sm:text-sm text-on-surface">
+                                        ¿De qué material es la bisutería?
+                                    </span>
+                                    <span class="material-symbols-outlined text-primary text-xl transition-transform duration-200 faq-icon">
+                                        expand_more
+                                    </span>
+                                </button>
+                                <div class="faq-content hidden px-4 pb-4 font-body text-xs text-on-surface-variant leading-relaxed">
+                                    Nuestras piezas de bisutería fina están elaboradas en acero inoxidable quirúrgico de grado 316L con triple baño electrolítico en oro de 18k o plata esterlina. Son completamente libres de níquel, resistentes al agua e hipoalergénicas, por lo que no irritan tu piel ni pierden su brillo.
+                                </div>
+                            </div>
+                            <!-- FAQ 2 -->
+                            <div class="rounded-lg bg-surface-container-high transition-colors overflow-hidden">
+                                <button class="faq-toggle w-full p-4 text-left flex items-center justify-between gap-3 focus:outline-none" type="button">
+                                    <span class="font-headline font-bold text-xs sm:text-sm text-on-surface">
+                                        ¿Cuánto tarda en llegar mi pedido?
+                                    </span>
+                                    <span class="material-symbols-outlined text-primary text-xl transition-transform duration-200 faq-icon">
+                                        expand_more
+                                    </span>
+                                </button>
+                                <div class="faq-content hidden px-4 pb-4 font-body text-xs text-on-surface-variant leading-relaxed">
+                                    Para la zona metropolitana contamos con entregas prioritarias en 24 horas hábiles. Para envíos a nivel nacional, los pedidos llegan en un lapso de 24 a 48 horas mediante paqueterías seguras con código de rastreo en tiempo real.
+                                </div>
+                            </div>
+                            <!-- FAQ 3 -->
+                            <div class="rounded-lg bg-surface-container-high transition-colors overflow-hidden">
+                                <button class="faq-toggle w-full p-4 text-left flex items-center justify-between gap-3 focus:outline-none" type="button">
+                                    <span class="font-headline font-bold text-xs sm:text-sm text-on-surface">
+                                        ¿Tienen cambios de talla o devoluciones?
+                                    </span>
+                                    <span class="material-symbols-outlined text-primary text-xl transition-transform duration-200 faq-icon">
+                                        expand_more
+                                    </span>
+                                </button>
+                                <div class="faq-content hidden px-4 pb-4 font-body text-xs text-on-surface-variant leading-relaxed">
+                                    ¡Sí, tu satisfacción es primero! Cuentas con una garantía total de cambio sin costo adicional durante los primeros 15 días tras recibir tu compra. Las prendas deben mantener sus etiquetas originales intactas.
+                                </div>
+                            </div>
+                            <!-- FAQ 4 -->
+                            <div class="rounded-lg bg-surface-container-high transition-colors overflow-hidden">
+                                <button class="faq-toggle w-full p-4 text-left flex items-center justify-between gap-3 focus:outline-none" type="button">
+                                    <span class="font-headline font-bold text-xs sm:text-sm text-on-surface">
+                                        ¿Cómo puedo saber mi talla de anillo o prenda?
+                                    </span>
+                                    <span class="material-symbols-outlined text-primary text-xl transition-transform duration-200 faq-icon">
+                                        expand_more
+                                    </span>
+                                </button>
+                                <div class="faq-content hidden px-4 pb-4 font-body text-xs text-on-surface-variant leading-relaxed">
+                                    Disponemos de una tabla interactiva de tallas con medidas en centímetros. Además, puedes escribirnos por WhatsApp y nuestro equipo de estilistas te guiará paso a paso para medir tu dedo o silueta en 2 minutos.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- 6. FINAL ENVOLVENTE CTA BANNER -->
+                <section class="px-4 pb-4">
+                    <div class="max-w-md mx-auto p-6 rounded-xl bg-gradient-to-br from-primary via-primary-container to-secondary text-on-primary text-center shadow-[0_12px_36px_rgba(224,64,160,0.3)] relative overflow-hidden">
+                        <!-- Decorative background candy bubbles -->
+                        <div class="absolute -top-10 -right-10 w-28 h-28 bg-on-primary/15 rounded-full blur-xl pointer-events-none">
+                        </div>
+                        <div class="absolute -bottom-10 -left-10 w-28 h-28 bg-on-primary/10 rounded-full blur-xl pointer-events-none">
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-on-primary/20 backdrop-blur-md text-[11px] font-bold text-on-primary mb-3">
+                            <span class="material-symbols-outlined text-sm">
+                                loyalty
+                            </span>
+                            <span>
+                                Código Exclusivo: LUMINA15
+                            </span>
+                        </div>
+                        <h2 class="font-headline font-black text-2xl text-on-primary leading-tight mb-2">
+                            ¿Lista para renovar tu look?
+                        </h2>
+                        <p class="font-body text-xs sm:text-sm text-on-primary/90 max-w-xs mx-auto mb-5 leading-relaxed">
+                            Aprovecha un
+                            <span class="font-bold underline decoration-secondary-fixed">
+                                15% de descuento
+                            </span>
+                            en tu primera compra con el cupón de bienvenida.
+                        </p>
+                        <div class="flex flex-col gap-2.5 max-w-xs mx-auto">
+                            <a class="w-full py-3.5 px-6 rounded-full bg-surface-container-lowest text-primary font-headline font-bold text-sm shadow-[0_4px_16px_rgba(0,0,0,0.15)] hover:scale-[1.03] active:scale-95 transition-all duration-200 flex items-center justify-center gap-2" href="https://wa.me/1234567890?text=Hola%2C%20quiero%20gestionar%20mi%20compra" rel="noopener noreferrer" target="_blank">
+                                <span>
+                                    Comprar por WhatsApp
+                                </span>
+                                <span class="material-symbols-outlined text-lg">
+                                    chat
+                                </span>
+                            </a>
+                            <span class="text-[10px] text-on-primary/80 font-medium">
+                                Válido en prendas seleccionadas y nueva colección
+                            </span>
+                        </div>
+                    </div>
+                </section>
+                <!-- Interactive script for FAQ accordions -->
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+      const toggles = document.querySelectorAll('.faq-toggle');
+      toggles.forEach(toggle => {
+        toggle.addEventListener('click', () => {
+          const content = toggle.nextElementSibling;
+          const icon = toggle.querySelector('.faq-icon');
+          const isHidden = content.classList.contains('hidden');
+
+          // Close all others for smooth accordion behavior
+          document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+          document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+
+          if (isHidden) {
+            content.classList.remove('hidden');
+            icon.style.transform = 'rotate(180deg)';
+          }
+        });
+      });
+    });
+                </script>
+            </div>
+        </main>
+        <nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(224,64,160,0.08)]" data-active-classes="text-primary font-bold scale-105">
+            <div class="flex justify-around items-center h-16 px-3">
+                <a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-12 transition-all duration-200 text-primary font-bold scale-105" data-path="novedades" href="#">
+                    <span class="material-symbols-outlined text-[22px]">
+                        arrow_back_ios_new
+                    </span>
+                    <span class="text-[11px] font-label">
+                        Novedades
+                    </span>
+                </a>
+                <a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-12 text-on-surface-variant transition-all duration-200 active:scale-95 hover:text-primary" data-path="colecciones" href="#">
+                    <span class="material-symbols-outlined text-[22px]">
+                        diamond
+                    </span>
+                    <span class="text-[11px] font-label">
+                        Colecciones
+                    </span>
+                </a>
+                <a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-12 text-on-surface-variant transition-all duration-200 active:scale-95 hover:text-primary" data-path="contacto" href="#">
+                    <span class="material-symbols-outlined text-[22px]">
+                        chat_bubble
+                    </span>
+                    <span class="text-[11px] font-label">
+                        Contacto
+                    </span>
+                </a>
+                <a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-12 text-on-surface-variant transition-all duration-200 active:scale-95 hover:text-primary" data-path="carrito" href="#">
+                    <span class="material-symbols-outlined text-[22px]">
+                        local_mall
+                    </span>
+                    <span class="text-[11px] font-label">
+                        Carrito
+                    </span>
+                </a>
+            </div>
+        </nav>
+    </body>
+</html>
