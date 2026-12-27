@@ -1,1 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Véra Studio — Catálogo Minimalista</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..500,0..1,0" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: {
+              DEFAULT: '#F9F8F6',
+              card: '#FFFFFF',
+              subtle: '#F1EFEA',
+            },
+            ink: {
+              DEFAULT: '#18181B',
+              muted: '#64646B',
+            },
+            accent: {
+              DEFAULT: '#0F766E',
+              dark: '#115E59',
+              soft: '#F0FDFA',
+            },
+            line: '#E8E5DF',
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['DM Serif Display', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #F9F8F6;
+      color: #18181B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    ::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="font-sans antialiased bg-surface text-ink flex flex-col min-h-screen">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-line pt-safe">
+    <div class="max-w-7xl mx-auto h-16 px-5 md:px-8 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+        <span class="font-serif text-xl tracking-tight text-ink">Véra Studio</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink-muted">
+        <a href="#catalogo" class="text-ink font-semibold">Catálogo</a>
+        <a href="about.html" class="hover:text-ink transition-colors">Sobre nosotros</a>
+      </nav>
+
+      <a
+        href="https://wa.me/584120000000?text=Hola%20V%C3%A9ra%20Studio,%20tengo%20una%20consulta%20sobre%20el%20cat%C3%A1logo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold hover:bg-accent transition-colors"
+      >
+        <span class="material-symbols-outlined text-[16px]">chat</span>
+        <span>Asesoría</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-7xl mx-auto px-5 md:px-8 py-10 md:py-14">
+
+    <!-- HERO COMPACTO -->
+    <section class="max-w-2xl mb-10 md:mb-12">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent mb-2.5">
+        Colección Esencial 2026
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl text-ink leading-[1.1] tracking-tight mb-3">
+        Objetos diseñados para tu rutina diaria
+      </h1>
+      <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+        Explora nuestro catálogo curado. Filtra por categoría, busca al instante y realiza tu pedido directo por WhatsApp sin registros ni carritos complicados.
+      </p>
+    </section>
+
+    <!-- BARRA DE BÚSQUEDA Y FILTROS -->
+    <section id="catalogo" class="mb-8 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Input de búsqueda dinámica -->
+        <div class="relative w-full md:max-w-sm">
+          <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-ink-muted pointer-events-none">
+            search
+          </span>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Buscar producto (ej. lámpara, audio, taza)..."
+            autocomplete="off"
+            class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-surface-card border border-line text-sm text-ink placeholder:text-ink-muted/70 focus:outline-none focus:border-accent transition-colors"
+          />
+          <button
+            id="clear-search"
+            type="button"
+            aria-label="Limpiar búsqueda"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <!-- Contador de resultados -->
+        <div class="flex items-center justify-between md:justify-end gap-4">
+          <span id="results-count" class="text-xs font-medium text-ink-muted">
+            Mostrando 12 productos
+          </span>
+        </div>
+      </div>
+
+      <!-- Pestañas de categorías -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-tabs">
+        <button data-category="todos" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-ink text-white border border-ink transition-colors cursor-pointer">
+          Todos
+        </button>
+        <button data-category="Audio" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-surface-card text-ink-muted border border-line hover:border-ink/40 hover:text-ink transition-colors cursor-pointer">
+          Audio
+        </button>
+        <button data-category="Escritorio" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-surface-card text-ink-muted border border-line hover:border-ink/40 hover:text-ink transition-colors cursor-pointer">
+          Escritorio
+        </button>
+        <button data-category="Hogar" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-surface-card text-ink-muted border border-line hover:border-ink/40 hover:text-ink transition-colors cursor-pointer">
+          Hogar
+        </button>
+        <button data-category="Accesorios" class="cat-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-surface-card text-ink-muted border border-line hover:border-ink/40 hover:text-ink transition-colors cursor-pointer">
+          Accesorios
+        </button>
+      </div>
+    </section>
+
+    <!-- GRID DE PRODUCTOS: 4 COLUMNAS × 3 FILAS (12 ITEMS) -->
+    <section aria-label="Listado de productos">
+      <div
+        id="products-grid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+      >
+        <!-- Se renderiza dinámicamente con JS -->
+      </div>
+
+      <!-- Estado vacío -->
+      <div id="empty-state" class="hidden py-20 text-center">
+        <div class="w-12 h-12 rounded-full bg-surface-subtle mx-auto flex items-center justify-center text-ink-muted mb-3">
+          <span class="material-symbols-outlined text-[24px]">search_off</span>
+        </div>
+        <h2 class="font-serif text-xl text-ink mb-1">No encontramos resultados</h2>
+        <p class="text-sm text-ink-muted mb-5">Prueba con otra palabra clave o vuelve a ver todo el catálogo.</p>
+        <button
+          id="reset-filters"
+          type="button"
+          class="px-5 py-2 rounded-full bg-ink text-white text-xs font-semibold hover:bg-accent transition-colors cursor-pointer"
+        >
+          Ver todos los productos
+        </button>
+      </div>
+    </section>
+
+    <!-- FRANJA DE CONFIANZA -->
+    <section id="ventajas" class="mt-16 pt-10 border-t border-line grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">bolt</span>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-ink">Pedido en un clic</h3>
+          <p class="text-xs text-ink-muted mt-0.5 leading-relaxed">
+            Coordina disponibilidad, método de pago y envío directamente por WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-ink">Envíos seguros</h3>
+          <p class="text-xs text-ink-muted mt-0.5 leading-relaxed">
+            Despachos el mismo día en zona local y envíos nacionales asegurados.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">verified</span>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-ink">Garantía de calidad</h3>
+          <p class="text-xs text-ink-muted mt-0.5 leading-relaxed">
+            Todos nuestros productos cuentan con garantía directa y atención personalizada.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-line bg-surface py-6 px-5 md:px-8 pb-safe">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted">
+      <span>© 2026 Véra Studio. Todos los derechos reservados.</span>
+      <span>Catálogo estático · Pedidos vía WhatsApp</span>
+    </div>
+  </footer>
+
+  <script>
+    // Reemplaza este número por tu WhatsApp real (código de país + número, sin + ni espacios)
+    const WHATSAPP_NUMBER = '584120000000';
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: 'Audífonos Aura Matte',
+        category: 'Audio',
+        price: 89,
+        badge: 'Nuevo',
+        desc: 'Cancelación activa de ruido y 36 h de batería continua.',
+        image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 2,
+        name: 'Altavoz Mono Compact',
+        category: 'Audio',
+        price: 65,
+        badge: '',
+        desc: 'Sonido 360° nítido con acabado textil minimalista.',
+        image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 3,
+        name: 'Micrófono Estudio USB',
+        category: 'Audio',
+        price: 110,
+        badge: 'Top',
+        desc: 'Captura cardioide clara para llamadas y grabación.',
+        image: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 4,
+        name: 'Audífonos In-Ear Pro',
+        category: 'Audio',
+        price: 54,
+        badge: '',
+        desc: 'Estuche de carga rápida y ajuste ergonómico ligero.',
+        image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 5,
+        name: 'Lámpara Arco LED',
+        category: 'Escritorio',
+        price: 48,
+        badge: 'Nuevo',
+        desc: 'Luz cálida regulable con base de aluminio cepillado.',
+        image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 6,
+        name: 'Teclado Mecánico 65%',
+        category: 'Escritorio',
+        price: 125,
+        badge: 'Top',
+        desc: 'Switches silenciosos, chasis sólido y conexión inalámbrica.',
+        image: 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 7,
+        name: 'Soporte Aluminio Laptop',
+        category: 'Escritorio',
+        price: 38,
+        badge: '',
+        desc: 'Elevación ergonómica para mejorar tu postura en el escritorio.',
+        image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 8,
+        name: 'Cuaderno Tapa Dura A5',
+        category: 'Escritorio',
+        price: 19,
+        badge: '',
+        desc: 'Papel marfil de 120 g/m² con hojas punteadas.',
+        image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 9,
+        name: 'Taza Cerámica Arena',
+        category: 'Hogar',
+        price: 16,
+        badge: '',
+        desc: 'Hecha a mano con esmalte mate y capacidad de 320 ml.',
+        image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 10,
+        name: 'Vela Soja Cedro & Ámbar',
+        category: 'Hogar',
+        price: 24,
+        badge: 'Nuevo',
+        desc: 'Aroma suave y natural con 45 horas de combustión.',
+        image: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 11,
+        name: 'Reloj Minimal Cuero',
+        category: 'Accesorios',
+        price: 95,
+        badge: 'Top',
+        desc: 'Caja ultradelgada de 40 mm y correa intercambiable.',
+        image: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80',
+      },
+      {
+        id: 12,
+        name: 'Mochila Urbana Slim',
+        category: 'Accesorios',
+        price: 74,
+        badge: '',
+        desc: 'Tejido repelente al agua con bolsillo para laptop de 15".',
+        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80',
+      },
+    ];
+
+    const grid = document.getElementById('products-grid');
+    const emptyState = document.getElementById('empty-state');
+    const searchInput = document.getElementById('search-input');
+    const clearBtn = document.getElementById('clear-search');
+    const resultsCount = document.getElementById('results-count');
+    const catButtons = document.querySelectorAll('.cat-btn');
+    const resetFiltersBtn = document.getElementById('reset-filters');
+
+    let activeCategory = 'todos';
+    let searchQuery = '';
+
+    function buildWhatsAppUrl(product) {
+      const msg = `Hola Véra Studio, quiero pedir *${product.name}* ($${product.price.toFixed(2)}). ¿Tienen disponibilidad?`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((item) => {
+        const matchesCat = activeCategory === 'todos' || item.category === activeCategory;
+        const matchesText =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCat && matchesText;
+      });
+
+      resultsCount.textContent =
+        filtered.length === 1
+          ? 'Mostrando 1 producto'
+          : `Mostrando ${filtered.length} productos`;
+
+      if (filtered.length === 0) {
+        grid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.classList.remove('hidden');
+
+      grid.innerHTML = filtered
+        .map(
+          (p) => `
+          <article class="group bg-surface-card rounded-2xl border border-line overflow-hidden flex flex-col transition-all duration-200 hover:border-ink/30">
+            <!-- Contenedor de imagen con proporción fija sin desbordamientos -->
+            <div class="relative aspect-[4/3] w-full bg-surface-subtle overflow-hidden">
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                loading="lazy"
+                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+              ${
+                p.badge
+                  ? `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-ink/85 backdrop-blur-sm text-white text-[10px] font-semibold uppercase tracking-wider">${p.badge}</span>`
+                  : ''
+              }
+            </div>
+
+            <!-- Contenido -->
+            <div class="p-4 flex-1 flex flex-col">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent mb-1">
+                ${p.category}
+              </span>
+              <h3 class="text-sm font-semibold text-ink leading-snug mb-1.5">
+                ${p.name}
+              </h3>
+              <p class="text-xs text-ink-muted leading-relaxed line-clamp-2 mb-4">
+                ${p.desc}
+              </p>
+
+              <!-- Fila inferior fija con precio y CTA -->
+              <div class="mt-auto pt-3 border-t border-line flex items-center justify-between gap-3">
+                <span class="text-base font-bold text-ink tracking-tight">
+                  $${p.price.toFixed(2)}
+                </span>
+                <a
+                  href="${buildWhatsAppUrl(p)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-accent hover:bg-accent-dark text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                >
+                  <span class="material-symbols-outlined text-[15px]">chat</span>
+                  <span>Pedir</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // Eventos de búsqueda
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearBtn.classList.toggle('hidden', !searchQuery);
+      renderProducts();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearBtn.classList.add('hidden');
+      searchInput.focus();
+      renderProducts();
+    });
+
+    // Eventos de categorías
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.category;
+        catButtons.forEach((b) => {
+          b.className =
+            'cat-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-surface-card text-ink-muted border border-line hover:border-ink/40 hover:text-ink transition-colors cursor-pointer';
+        });
+        btn.className =
+          'cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-ink text-white border border-ink transition-colors cursor-pointer';
+        renderProducts();
+      });
+    });
+
+    // Restablecer filtros
+    resetFiltersBtn.addEventListener('click', () => {
+      activeCategory = 'todos';
+      searchQuery = '';
+      searchInput.value = '';
+      clearBtn.classList.add('hidden');
+      catButtons.forEach((b) => {
+        const isAll = b.dataset.category === 'todos';
+        b.className = isAll
+          ? 'cat-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-ink text-white border border-ink transition-colors cursor-pointer'
+          : 'cat-btn px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap bg-surface-card text-ink-muted border border-line hover:border-ink/40 hover:text-ink transition-colors cursor-pointer';
+      });
+      renderProducts();
+    });
+
+    // Render inicial
+    renderProducts();
+  </script>
+</body>
+</html>
 
